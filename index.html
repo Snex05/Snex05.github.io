@@ -1,10 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="th">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Profile | Portfolio</title>
+    <title> Watchira | Portfolio</title>
     <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
 
     <style>
@@ -14,729 +13,754 @@
             box-sizing: border-box;
             scroll-behavior: smooth;
         }
-
+        :root {
+            --bg: #0f172a;
+            --panel: #142238;
+            --ink: #e2e8f0;
+            --muted: #9aaabd;
+            --blue: #38bdf8;
+            --line: #31445d;
+            --soft: #1e293b;
+        }
         body {
-            font-family: 'Segoe UI', sans-serif;
-            background: #0f172a;
-            color: #e2e8f0;
+            font-family: 'Segoe UI',sans-serif;
+            background: var(--bg);
+            color: var(--ink);
             line-height: 1.7;
-            min-width: 280px;
             overflow-x: hidden;
         }
-
-        /* Navigation */
         nav {
             position: fixed;
             top: 0;
             width: 100%;
-            background: rgba(15, 23, 42, 0.95);
+            background: rgba(15,23,42,.96);
+            backdrop-filter: blur(12px);
             padding: 18px 8%;
             display: flex;
             justify-content: space-between;
             align-items: center;
             z-index: 1000;
-            border-bottom: 1px solid #334155;
+            border-bottom: 1px solid var(--line);
         }
-
         .logo {
             font-size: 23px;
-            font-weight: bold;
-            color: #38bdf8;
+            font-weight: 700;
+            color: var(--blue);
+            letter-spacing: -.7px;
         }
-
         nav ul {
             display: flex;
             list-style: none;
             gap: 25px;
+            align-items: center;
         }
-
+        .theme-toggle {
+            border: 1px solid var(--line);
+            background: transparent;
+            color: var(--ink);
+            padding: 8px 11px;
+            border-radius: 3px;
+            cursor: pointer;
+            font: inherit;
+            font-size: 12px;
+            white-space: nowrap;
+            transition: .2s;
+        }
+        .theme-toggle:hover {
+            border-color: var(--blue);
+            color: var(--blue);
+        }
         nav ul li a {
             text-decoration: none;
             color: #cbd5e1;
-            transition: 0.3s;
+            font-size: 14px;
+            transition: .25s;
         }
-
         nav ul li a:hover {
-            color: #38bdf8;
+            color: var(--blue);
         }
-
-        /* General Section */
         section {
-            padding: 100px 10%;
+            padding: 112px 10%;
             scroll-margin-top: 65px;
         }
-
-        .section-title {
-            text-align: center;
-            font-size: 32px;
-            color: #38bdf8;
-            margin-bottom: 40px;
+        .section-heading {
+            display: flex;
+            align-items: baseline;
+            gap: 18px;
+            margin-bottom: 48px;
+            border-bottom: 1px solid var(--line);
+            padding-bottom: 18px;
         }
-
-        /* Home */
+        .section-number {
+            font-size: 12px;
+            letter-spacing: 2px;
+            color: var(--blue);
+            font-weight: 700;
+            white-space: nowrap;
+        }
+        .section-title {
+            text-align: left;
+            font-size: clamp(28px,4vw,42px);
+            line-height: 1.15;
+            color: #f8fafc;
+            font-weight: 650;
+            letter-spacing: -1.3px;
+            margin: 0;
+        }
+        .section-intro {
+            color: var(--muted);
+            max-width: 650px;
+            margin: -25px 0 42px;
+        }
+        .lucide {
+            width: 1em;
+            height: 1em;
+            stroke-width: 1.8;
+            vertical-align: -.12em;
+        }
+        /* Home — retained from the original */
         #home {
             min-height: 100vh;
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 40px;
+            padding-top: 120px;
         }
-
         .home-text h1 {
             font-size: 60px;
             color: white;
+            letter-spacing: -1.5px;
         }
-
         .home-text h2 {
-            color: #38bdf8;
+            color: var(--blue);
             margin: 10px 0;
+            font-size: 26px;
+            font-weight: 600;
         }
-
         .home-text p {
             color: #94a3b8;
             max-width: 550px;
             margin: 20px 0;
         }
-
         .profile-img {
             width: 380px;
             height: 380px;
             border-radius: 50%;
-            border: 4px solid #38bdf8;
+            border: 4px solid var(--blue);
             object-fit: cover;
         }
-
         .btn {
             display: inline-block;
-            background: #0284c7;
-            color: white;
-            padding: 12px 25px;
-            border-radius: 8px;
+            background: var(--blue);
+            color: #082033;
+            padding: 11px 20px;
+            border-radius: 3px;
             text-decoration: none;
-            margin-top: 10px;
+            margin-top: 16px;
+            font-weight: 650;
+            font-size: 14px;
+            transition: .25s;
         }
-
         .btn:hover {
-            background: #0369a1;
+            background: #7dd3fc;
+            transform: translateY(-2px);
         }
-
-        .lucide {
-            width: 1em;
-            height: 1em;
-            stroke-width: 2;
-            vertical-align: -0.12em;
-        }
-
-        /* About */
-        #about {
-            background: #1e293b;
-        }
-
-        .about-content {
-            max-width: 800px;
-            margin: auto;
-            text-align: center;
-            color: #cbd5e1;
-        }
-
-        /* About */
-        #about {
-            background: #1e293b;
-        }
-
-        .about-card {
-            max-width: 850px;
-            margin: auto;
-            padding: 35px;
-            background: #0f172a;
-            border: 1px solid #334155;
-            border-radius: 18px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-        }
-
-        /* Profile Header */
-        .about-header {
-            display: flex;
-            align-items: center;
-            gap: 22px;
-            margin-bottom: 25px;
-        }
-
-        .about-icon {
-            width: 85px;
-            height: 85px;
-            background: #1e293b;
-            border: 2px solid #38bdf8;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 40px;
-            flex-shrink: 0;
-        }
-
-        .about-header h2 {
-            color: white;
-            font-size: 26px;
-        }
-
-        .about-header h3 {
-            color: #38bdf8;
-            font-size: 17px;
-        }
-
-        .about-header p {
-            color: #94a3b8;
-            font-size: 14px;
-        }
-
-        /* Divider */
-        .about-card hr {
-            border: none;
-            border-top: 1px solid #334155;
-            margin: 25px 0;
-        }
-
-        /* Heading */
-        .about-heading h3 {
-            color: #38bdf8;
-            margin-bottom: 18px;
-            font-size: 19px;
-        }
-
-        /* Information Grid */
-        .about-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 15px;
-        }
-
-        .about-item {
-            background: #1e293b;
-            padding: 16px;
-            border-radius: 10px;
-            border: 1px solid #334155;
-        }
-
-        .about-item span {
-            color: #38bdf8;
-            font-size: 14px;
-        }
-
-        .about-item p {
-            color: #e2e8f0;
-            margin-top: 5px;
-            font-weight: 500;
-        }
-
-        .full-width {
-            grid-column: span 2;
-        }
-
-        /* Interest */
-        .interest-list {
+        .home-actions {
             display: flex;
             flex-wrap: wrap;
             gap: 12px;
+            align-items: center;
         }
-
-        .interest-list span {
-            background: #1e293b;
-            color: #38bdf8;
-            padding: 9px 15px;
-            border-radius: 20px;
-            border: 1px solid #334155;
+        .btn-outline {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: transparent;
+            color: var(--blue);
+            border: 1px solid var(--blue);
+            padding: 10px 18px;
+            border-radius: 3px;
+            text-decoration: none;
+            margin-top: 16px;
+            font-weight: 600;
             font-size: 14px;
+            transition: .25s;
         }
-
-        /* Goal */
-        .about-goal {
-            color: #cbd5e1;
-            line-height: 1.9;
-            text-align: justify;
+        .btn-outline:hover {
+            background: var(--blue);
+            color: #082033;
+            transform: translateY(-2px);
         }
-
-        /* Mobile */
-        @media (max-width: 600px) {
-            .about-card {
-                padding: 22px;
-            }
-
-            .about-header {
-                gap: 15px;
-            }
-
-            .about-header h2 {
-                font-size: 20px;
-            }
-
-            .about-icon {
-                width: 65px;
-                height: 65px;
-                font-size: 30px;
-            }
-
-            .about-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .full-width {
-                grid-column: span 1;
-            }
+        /* About */
+        #about {
+            background: #121f33;
         }
-
-        /* Skills */
-        .skills-container {
+        .about-layout {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-            gap: 20px;
+            grid-template-columns: .8fr 1.2fr;
+            gap: 8%;
+            align-items: start;
         }
-
-        .skill-card {
-            background: #1e293b;
-            padding: 25px;
-            text-align: center;
-            border-radius: 12px;
-            border: 1px solid #334155;
-            transition: 0.3s;
+        .about-lead {
+            font-size: clamp(22px,2.6vw,32px);
+            line-height: 1.45;
+            color: #f1f5f9;
+            max-width: 420px;
         }
-
-        .skill-card:hover {
-            transform: translateY(-5px);
-            border-color: #38bdf8;
+        .about-lead span {
+            color: var(--blue);
         }
-
-        .skill-card h3 {
-            color: #38bdf8;
+        .about-copy {
+            color: #b6c3d2;
+            max-width: 720px;
         }
-
+        .about-copy p+p {
+            margin-top: 18px;
+        }
+        .about-facts {
+            display: grid;
+            grid-template-columns: repeat(2,minmax(0,1fr));
+            gap: 0 28px;
+            margin-top: 34px;
+            border-top: 1px solid var(--line);
+        }
+        .fact {
+            padding: 15px 0;
+            border-bottom: 1px solid var(--line);
+        }
+        .fact-label {
+            display: block;
+            color: var(--blue);
+            font-size: 12px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 3px;
+        }
+        .fact-value {
+            color: #e2e8f0;
+            font-size: 15px;
+        }
+        .interests {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin-top: 28px;
+        }
+        .interests span {
+            font-size: 13px;
+            color: #cbd5e1;
+            border: 1px solid #40536b;
+            padding: 5px 11px;
+            border-radius: 2px;
+        }
+        /* Skills */
+        .skills-wrap {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8%;
+        }
+        .skill-group h3 {
+            font-size: 14px;
+            color: var(--blue);
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+        }
+        .skill-list {
+            list-style: none;
+            border-top: 1px solid var(--line);
+        }
+        .skill-list li {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 13px 0;
+            border-bottom: 1px solid var(--line);
+            color: #e2e8f0;
+        }
+        .skill-list small {
+            color: var(--muted);
+            text-align: right;
+            font-size: 12px;
+        }
         /* Projects */
         #projects {
-            background: #1e293b;
+            background: #121f33;
         }
-
-        .project-container {
+        .project-list {
             display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 25px;
+            grid-template-columns: repeat(2,minmax(0,1fr));
+            column-gap: 34px;
+            row-gap: 48px;
         }
-
-        .project-card {
-            background: #0f172a;
-            border-radius: 8px;
-            overflow: hidden;
-            border: 1px solid #334155;
-            display: flex;
-            flex-direction: column;
+        .project-item {
+            min-width: 0;
         }
-
-        .project-card img {
+        .project-item img {
             width: 100%;
-            aspect-ratio: 16 / 9;
+            aspect-ratio: 16/9;
             object-fit: cover;
+            display: block;
+            filter: saturate(.85);
+            transition: filter .3s;
         }
-
-        .project-info {
-            padding: 20px;
-            border-top: 3px solid #38bdf8;
+        .project-item:hover img {
+            filter: saturate(1.08);
+        }
+        .project-meta {
             display: flex;
-            flex-direction: column;
-            flex: 1;
+            justify-content: space-between;
+            gap: 12px;
+            color: var(--blue);
+            font-size: 11px;
+            letter-spacing: 1.3px;
+            text-transform: uppercase;
+            margin: 15px 0 7px;
         }
-
-        .project-info h3 {
-            color: #38bdf8;
-            margin-bottom: 10px;
-            font-size: 17px;
+        .project-item h3 {
+            font-size: 21px;
+            color: #f8fafc;
+            font-weight: 600;
+            letter-spacing: -.3px;
+            margin-bottom: 8px;
         }
-
-        .project-info p {
-            color: #94a3b8;
-        }
-
-        .project-label {
-            display: inline-block;
-            color: #94a3b8;
-            font-size: 12px;
-            margin-bottom: 7px;
-        }
-
-        .project-card .btn {
-            padding: 9px 14px;
-            border-radius: 6px;
+        .project-item p {
+            color: #aab8c9;
             font-size: 14px;
-            align-self: flex-start;
-            margin-top: auto;
+            margin-bottom: 9px;
         }
-
+        .project-tech {
+            color: #7f94aa!important;
+            font-size: 12px!important;
+        }
+        .project-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            color: var(--blue);
+            font-size: 13px;
+            text-decoration: none;
+            border-bottom: 1px solid #42617b;
+            padding-bottom: 3px;
+            margin-top: 5px;
+        }
+        .project-link:hover {
+            color: #bae6fd;
+            border-color: var(--blue);
+        }
         /* Education */
-        .education-box {
-            max-width: 700px;
-            margin: auto;
-            padding: 25px;
-            background: #1e293b;
-            border-left: 4px solid #38bdf8;
-            border-radius: 8px;
+        .education-list {
+            max-width: 900px;
+            border-top: 1px solid var(--line);
         }
-
-        /* Activities */
-        #activities {
-            background: #1e293b;
-        }
-
-        .activity-box {
-            max-width: 800px;
-            margin: auto;
-            text-align: center;
-            padding: 25px;
-            background: #0f172a;
-            border-radius: 12px;
-        }
-
-        /* Activities Gallery */
-        .activity-description {
-            text-align: center;
-            color: #94a3b8;
-            margin-bottom: 35px;
-        }
-
-        .activity-container {
+        .education-item {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 25px;
+            grid-template-columns: 180px 1fr;
+            gap: 28px;
+            padding: 25px 0;
+            border-bottom: 1px solid var(--line);
         }
-
-        .activity-card {
-            background: #0f172a;
-            border: 1px solid #334155;
-            border-radius: 12px;
-            overflow: hidden;
-            transition: 0.3s;
+        .education-level {
+            color: var(--blue);
+            font-size: 13px;
         }
-
-        .activity-card:hover {
-            transform: translateY(-5px);
-            border-color: #38bdf8;
-        }
-
-        .activity-card img {
-            width: 100%;
-            height: 210px;
-            object-fit: cover;
-        }
-
-        .activity-info {
-            padding: 20px;
-        }
-
-        .activity-info h3 {
-            color: #38bdf8;
+        .education-item h3 {
+            font-size: 19px;
+            font-weight: 600;
+            color: #f1f5f9;
             margin-bottom: 5px;
         }
-
-        .activity-info p {
-            color: #94a3b8;
+        .education-item p {
+            color: var(--muted);
             font-size: 14px;
         }
-
-        .activity-info .activity-date {
-            color: #64748b;
-            margin-bottom: 10px;
+        /* Activities */
+        #activities {
+            background: #121f33;
         }
-
-        /* Contact */
-        #contact {
-            background: #0f172a;
-        }
-
-        .contact-description {
-            text-align: center;
-            color: #94a3b8;
-            margin-top: -20px;
-            margin-bottom: 35px;
-        }
-
-        .contact-container {
-            max-width: 850px;
-            margin: auto;
+        .activity-list {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
+            grid-template-columns: repeat(2,minmax(0,1fr));
+            gap: 34px;
+        }
+        .activity-item {
+            display: grid;
+            grid-template-columns: 145px 1fr;
             gap: 18px;
+            align-items: start;
+            padding-bottom: 24px;
+            border-bottom: 1px solid var(--line);
         }
-
-        .contact-card {
-            display: flex;
-            align-items: center;
-            gap: 18px;
-            padding: 20px;
-            background: #1e293b;
-            border: 1px solid #334155;
-            border-radius: 12px;
-            text-decoration: none;
-            transition: 0.3s;
+        .activity-item img {
+            width: 145px;
+            height: 120px;
+            object-fit: cover;
         }
-
-        .contact-card:hover {
-            transform: translateY(-5px);
-            border-color: #38bdf8;
-            background: #26364c;
-        }
-
-        .contact-icon {
-            font-size: 30px;
-            width: 55px;
-            height: 55px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: #0f172a;
-            border-radius: 12px;
-            flex-shrink: 0;
-        }
-
-        .contact-card h3 {
-            color: #38bdf8;
+        .activity-item h3 {
             font-size: 17px;
+            color: #f1f5f9;
+            font-weight: 600;
+            line-height: 1.4;
         }
-
-        .contact-card p {
-            color: #cbd5e1;
-            font-size: 14px;
+        .activity-date {
+            font-size: 12px;
+            color: var(--blue);
+            margin: 4px 0 8px;
+        }
+        .activity-item p:last-child {
+            font-size: 13px;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+        /* Contact */
+        .contact-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8%;
+            align-items: start;
+        }
+        .contact-statement {
+            font-size: clamp(27px,4vw,46px);
+            line-height: 1.25;
+            color: #f8fafc;
+            max-width: 470px;
+            letter-spacing: -1px;
+        }
+        .contact-statement span {
+            color: var(--blue);
+        }
+        .contact-details {
+            border-top: 1px solid var(--line);
+        }
+        .contact-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 14px 0;
+            border-bottom: 1px solid var(--line);
+            text-decoration: none;
+            color: #e2e8f0;
+        }
+        .contact-row span:first-child {
+            color: var(--muted);
+            font-size: 13px;
+        }
+        .contact-row span:last-child {
+            text-align: right;
             overflow-wrap: anywhere;
         }
-
-        .location-box {
-            max-width: 850px;
-            margin: 25px auto 0;
+        .contact-row:hover span:last-child {
+            color: var(--blue);
+        }
+        button.contact-row {
+            width: 100%;
+            background: none;
+            border: 0;
+            border-bottom: 1px solid var(--line);
+            font: inherit;
+            text-align: left;
+            cursor: pointer;
+        }
+        /* Resume / LINE dialog */
+        .dialog-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(3,10,20,.78);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 22px;
+            z-index: 2000;
+            backdrop-filter: blur(5px);
+        }
+        .dialog-backdrop.is-open {
+            display: flex;
+        }
+        .dialog-panel {
+            position: relative;
+            width: min(100%,390px);
+            background: var(--panel);
+            color: var(--ink);
+            border: 1px solid var(--line);
+            padding: 28px;
+            text-align: center;
+            box-shadow: 0 24px 80px rgba(0,0,0,.35);
+        }
+        .dialog-panel h2 {
+            font-size: 22px;
+            margin-bottom: 8px;
+        }
+        .dialog-panel p {
+            color: var(--muted);
+            font-size: 13px;
+            margin-bottom: 18px;
+        }
+        .line-qr {
+            display: block;
+            width: min(100%,260px);
+            aspect-ratio: 1;
+            object-fit: contain;
+            background: #fff;
+            padding: 10px;
+            margin: 0 auto 18px;
+        }
+        .dialog-close {
+            position: absolute;
+            right: 12px;
+            top: 10px;
+            border: 0;
+            background: none;
+            color: var(--muted);
+            font-size: 25px;
+            cursor: pointer;
+        }
+        .qr-missing {
+            display: none;
+            color: var(--muted);
+            font-size: 13px;
             padding: 20px;
-            background: #1e293b;
-            border: 1px solid #334155;
-            border-radius: 12px;
-            text-align: center;
+            border: 1px dashed var(--line);
+            margin-bottom: 16px;
         }
-
-        .location-box h3 {
-            color: #38bdf8;
+        .back-top {
+            position: fixed;
+            right: 22px;
+            bottom: 22px;
+            width: 42px;
+            height: 42px;
+            border: 1px solid var(--line);
+            background: var(--panel);
+            color: var(--blue);
+            cursor: pointer;
+            z-index: 900;
+            opacity: 0;
+            pointer-events: none;
+            transition: .2s;
         }
-
-        .location-box p {
-            color: #cbd5e1;
+        .back-top.visible {
+            opacity: 1;
+            pointer-events: auto;
         }
-
-        .contact-footer {
-            text-align: center;
-            color: #64748b;
-            margin-top: 30px;
+        /* Light theme: ivory canvas with deep blue typography */
+        body[data-theme="light"] {
+            --bg: #f5f3ed;
+            --panel: #fffefa;
+            --ink: #183451;
+            --muted: #63758a;
+            --blue: #1766a6;
+            --line: #d8e0e6;
+            --soft: #e9eef2;
+            background: var(--bg);
+            color: var(--ink);
         }
-
-        /* Mobile */
-        @media (max-width: 600px) {
-            .contact-container {
-                grid-template-columns: 1fr;
+        body[data-theme="light"] nav {
+            background: rgba(245,243,237,.96);
+        }
+        body[data-theme="light"] nav ul li a {
+            color: #344d66;
+        }
+        body[data-theme="light"] #about,body[data-theme="light"] #projects,body[data-theme="light"] #activities {
+            background: #eaeef0;
+        }
+        body[data-theme="light"] .section-title,body[data-theme="light"] .about-lead,body[data-theme="light"] .project-item h3,body[data-theme="light"] .education-item h3,body[data-theme="light"] .activity-item h3,body[data-theme="light"] .contact-statement {
+            color: #183451;
+        }
+        body[data-theme="light"] .home-text h1 {
+            color: #183451;
+        }
+        body[data-theme="light"] .home-text h2 {
+            color: #1766a6;
+        }
+        body[data-theme="light"] .home-text p,body[data-theme="light"] .about-copy,body[data-theme="light"] .project-item p,body[data-theme="light"] .education-item p,body[data-theme="light"] .activity-item p:last-child {
+            color: #52677d;
+        }
+        body[data-theme="light"] .fact-value,body[data-theme="light"] .skill-list li,body[data-theme="light"] .contact-row {
+            color: #183451;
+        }
+        body[data-theme="light"] .interests span {
+            color: #31516e;
+            border-color: #b9c9d5;
+        }
+        body[data-theme="light"] .btn {
+            background: #1766a6;
+            color: #fff;
+        }
+        body[data-theme="light"] .profile-img {
+            border-color: #1766a6;
+        }
+        body[data-theme="light"] footer {
+            color: #66798c;
+        }
+        body[data-theme="light"] .back-top {
+            background: #fffefa;
+        }
+        @media(max-width:768px) {
+            .theme-toggle {
+                padding: 6px 9px;
+                font-size: 11px;
             }
-
-            .contact-card {
-                padding: 15px;
+            nav ul {
+                gap: 14px;
             }
         }
-
+        .contact-location {
+            color: var(--muted);
+            font-size: 13px;
+            margin-top: 22px;
+        }
+        footer {
+            padding: 22px 10%;
+            border-top: 1px solid var(--line);
+            color: #718096;
+            font-size: 12px;
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+        }
         /* Responsive */
-        @media (max-width: 1024px) {
+        @media(max-width:1024px) {
             section {
                 padding-left: 7%;
                 padding-right: 7%;
             }
-
-            .project-container {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
-
-            .activity-container {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
-
             .profile-img {
                 width: 320px;
                 height: 320px;
             }
-
             .home-text h1 {
                 font-size: 48px;
             }
         }
-
-        @media (max-width: 768px) {
+        @media(max-width:768px) {
             nav {
-                flex-direction: column;
-                gap: 10px;
-                padding: 10px 4%;
-            }
-
-            nav ul {
-                width: 100%;
-                flex-wrap: nowrap;
-                justify-content: center;
+                padding: 12px 5%;
                 gap: 12px;
-                font-size: 13px;
+            }
+            nav ul {
+                gap: 14px;
                 overflow-x: auto;
                 white-space: nowrap;
-                padding: 2px 0;
                 scrollbar-width: none;
             }
-
             nav ul::-webkit-scrollbar {
                 display: none;
             }
-
             nav ul li a {
-                display: block;
-                min-height: 36px;
-                padding: 8px 4px;
+                font-size: 12px;
             }
-
+            #home {
+                padding-top: 145px;
+                min-height: 100vh;
+            }
+            .home-text h1 {
+                font-size: 42px;
+            }
+            .about-layout,.contact-layout {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            .skills-wrap {
+                gap: 35px;
+            }
+            .activity-list {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        @media(max-width:600px) {
+            nav {
+                align-items: flex-start;
+                flex-direction: column;
+                padding: 9px 5%;
+                gap: 4px;
+            }
+            .logo {
+                font-size: 19px;
+            }
+            nav ul {
+                width: 100%;
+                gap: 17px;
+            }
+            section {
+                padding: 78px 6%;
+            }
+            .section-heading {
+                flex-wrap: wrap;
+                margin-bottom: 32px;
+                gap: 12px;
+            }
+            .section-title {
+                font-size: 29px;
+            }
             #home {
                 flex-direction: column-reverse;
                 text-align: center;
                 justify-content: center;
                 min-height: auto;
-                padding-top: 155px;
-                padding-bottom: 70px;
+                padding-top: 165px;
+                padding-bottom: 75px;
             }
-
             .home-text h1 {
                 font-size: 32px;
             }
-
-            .home-text p {
-                margin-left: auto;
-                margin-right: auto;
+            .home-text h2 {
+                font-size: 20px;
             }
-
+            .home-text p {
+                margin: 18px auto;
+            }
             .profile-img {
                 width: 190px;
                 height: 190px;
             }
-
-            section {
-                padding: 80px 6%;
-            }
-
-            .section-title {
-                font-size: 28px;
-                margin-bottom: 28px;
-            }
-
-            .project-container,
-            .activity-container,
-            .contact-container,
-            .skills-container {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
-
-            .project-card img,
-            .activity-card img {
-                aspect-ratio: 16 / 10;
-                height: auto;
-            }
-
-            .about-header {
-                align-items: flex-start;
-            }
-        }
-
-        @media (max-width: 600px) {
-            .logo {
-                font-size: 20px;
-            }
-
-            nav ul {
-                justify-content: flex-start;
-                padding: 2px 2%;
-            }
-
-            section {
-                padding: 65px 5%;
-            }
-
-            .section-title {
-                font-size: 24px;
-            }
-
-            .project-container,
-            .activity-container,
-            .contact-container,
-            .skills-container,
-            .about-grid {
+            .about-facts,.skills-wrap,.project-list,.activity-list {
                 grid-template-columns: 1fr;
             }
-
-            .project-container,
-            .activity-container {
-                gap: 18px;
+            .skills-wrap {
+                gap: 30px;
             }
-
-            .project-card img {
-                aspect-ratio: 16 / 9;
+            .project-list {
+                row-gap: 38px;
             }
-
-            .project-info,
-            .activity-info {
-                padding: 18px;
+            .education-item {
+                grid-template-columns: 1fr;
+                gap: 5px;
+                padding: 20px 0;
             }
-
-            .project-card .btn {
-                width: 100%;
-                justify-content: center;
-                text-align: center;
+            .activity-item {
+                grid-template-columns: 112px 1fr;
+                gap: 13px;
             }
-
-            .education-box,
-            .about-card,
-            .location-box {
-                padding: 18px;
+            .activity-item img {
+                width: 112px;
+                height: 105px;
             }
-
-            .about-header {
+            .contact-statement {
+                font-size: 34px;
+            }
+            .contact-row {
+                font-size: 13px;
+            }
+            footer {
+                padding: 20px 6%;
                 flex-direction: column;
             }
-
-            .about-goal {
-                text-align: left;
-            }
-
-            .contact-card {
-                min-height: 82px;
-                gap: 14px;
-            }
-
-            .contact-icon {
-                width: 48px;
-                height: 48px;
-                font-size: 24px;
-            }
         }
-
-        @media (max-width: 360px) {
-            section {
-                padding-left: 4%;
-                padding-right: 4%;
-            }
-
+        @media(max-width:360px) {
             .home-text h1 {
                 font-size: 27px;
             }
-
             .profile-img {
                 width: 160px;
                 height: 160px;
             }
-
-            .interest-list {
-                display: grid;
+            .activity-item {
+                grid-template-columns: 1fr;
             }
-
-            .interest-list span {
-                border-radius: 8px;
+            .activity-item img {
+                width: 100%;
+                height: auto;
+                aspect-ratio: 16/9;
             }
         }
     </style>
@@ -746,16 +770,32 @@
 
     <!-- Navigation Menu -->
     <nav>
-        <div class="logo">MyPortfolio.</div>
-
+        <div class="logo">SNEX.io</div>
         <ul>
-            <li><a href="#home">Home</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#skills">Skills</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#education">Education</a></li>
-            <li><a href="#activities">Activities</a></li>
-            <li><a href="#contact">Contact</a></li>
+            <li>
+                <a href="#home">Home</a>
+            </li>
+            <li>
+                <a href="#about">About</a>
+            </li>
+            <li>
+                <a href="#skills">Skills</a>
+            </li>
+            <li>
+                <a href="#projects">Projects</a>
+            </li>
+            <li>
+                <a href="#education">Education</a>
+            </li>
+            <li>
+                <a href="#activities">Activities</a>
+            </li>
+            <li>
+                <a href="#contact">Contact</a>
+            </li>
+            <li>
+                <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch color theme"><i data-lucide="sun-moon"></i> <span>Light mode</span></button>
+            </li>
         </ul>
     </nav>
 
@@ -771,7 +811,6 @@
                 พร้อมเรียนรู้และพัฒนาทักษะใหม่ ๆ อยู่เสมอ
             </p>
         </div>
-
         <div>
             <img src="Snex01.jpg"
                  alt="My Profile"
@@ -779,478 +818,404 @@
         </div>
     </section>
 
-<!-- About -->
-<section id="about">
-    <h2 class="section-title">About Me</h2>
-
-    <div class="about-card">
-
-        <!-- ชื่อและแนะนำตัว -->
-        <div class="about-header">
-            <div class="about-icon"><i data-lucide="graduation-cap"></i></div>
-
-            <div>
-                <h2>นาย วัชชิระ ฟองคำ</h2>
-                <h3>Mr. Watchira Fongkam</h3>
-                <p>Computer Science Student</p>
+    <!-- About -->
+    <section id="about">
+        <div class="section-heading">
+            <span class="section-number">01 / PROFILE</span>
+            <h2 class="section-title">About Me.</h2>
+        </div>
+        <div class="about-layout">
+            <p class="about-lead">Hello, I'm <span>Watchira Fongkam.</span><br>Computer Science Student with an interest in Data Science.</p>
+            <div class="about-copy">
+                <p>ผมเป็นนักศึกษาสาขาวิทยาการคอมพิวเตอร์ ที่สนใจการนำข้อมูลและเทคโนโลยีมาประยุกต์ใช้เพื่อทำความเข้าใจและแก้ไขปัญหา โดยให้ความสนใจเป็นพิเศษกับ Data Science, Machine Learning และการพัฒนาเว็บไซต์</p>
+                <p>ปัจจุบันกำลังเรียนรู้ผ่านการทำโปรเจกต์ ตั้งแต่การเตรียมข้อมูล ทดลองใช้โมเดล ไปจนถึงการพัฒนาเว็บแอปพลิเคชันเพื่อให้ผู้ใช้ทดลองใช้งานได้จริง</p>
+                <div class="about-facts">
+                    <div class="fact">
+                        <span class="fact-label">Faculty</span>
+                        <span class="fact-value">วิทยาศาสตร์</span>
+                    </div>
+                    <div class="fact">
+                        <span class="fact-label">Major</span>
+                        <span class="fact-value">วิทยาการคอมพิวเตอร์</span>
+                    </div>
+                    <div class="fact">
+                        <span class="fact-label">Focus</span>
+                        <span class="fact-value">Data Science</span>
+                    </div>
+                    <div class="fact">
+                        <span class="fact-label">Year</span>
+                        <span class="fact-value">ปีที่ 3</span>
+                    </div>
+                    <div class="fact">
+                        <span class="fact-label">University</span>
+                        <span class="fact-value">มหาวิทยาลัยราชภัฏอุดรธานี</span>
+                    </div>
+                </div>
+                <div class="interests">
+                    <span>Python Programming</span>
+                    <span>Machine Learning</span>
+                    <span>Data Analysis</span>
+                    <span>Web Development</span>
+                </div>
             </div>
         </div>
-
-        <hr>
-
-        <!-- ข้อมูลส่วนตัว -->
-        <div class="about-heading">
-            <h3><i data-lucide="clipboard-list"></i> ข้อมูลการศึกษา</h3>
-        </div>
-
-        <div class="about-grid">
-
-            <div class="about-item">
-                <span><i data-lucide="landmark"></i> คณะ</span>
-                <p>วิทยาศาสตร์</p>
-            </div>
-
-            <div class="about-item">
-                <span><i data-lucide="code-xml"></i> สาขาวิชา</span>
-                <p>วิทยาการคอมพิวเตอร์</p>
-            </div>
-
-            <div class="about-item">
-                <span><i data-lucide="chart-no-axes-combined"></i> กลุ่มวิชา</span>
-                <p>Data Science</p>
-            </div>
-
-            <div class="about-item">
-                <span><i data-lucide="school"></i> ชั้นปี</span>
-                <p>ปีที่ 3</p>
-            </div>
-
-            <div class="about-item full-width">
-                <span><i data-lucide="building-2"></i> มหาวิทยาลัย</span>
-                <p>มหาวิทยาลัยราชภัฏอุดรธานี</p>
-            </div>
-
-        </div>
-
-        <hr>
-
-        <!-- ความสนใจ -->
-        <div class="about-heading">
-            <h3><i data-lucide="lightbulb"></i> ความสนใจด้านเทคโนโลยี</h3>
-        </div>
-
-        <div class="interest-list">
-            <span><i data-lucide="braces"></i> Python Programming</span>
-            <span><i data-lucide="bot"></i> Machine Learning</span>
-            <span><i data-lucide="database"></i> Data Science</span>
-            <span><i data-lucide="globe"></i> Web Development</span>
-            <span><i data-lucide="chart-column"></i> Data Analysis</span>
-        </div>
-
-        <hr>
-
-        <!-- เป้าหมาย -->
-        <div class="about-heading">
-            <h3><i data-lucide="target"></i> เป้าหมายและสิ่งที่สนใจ</h3>
-        </div>
-
-        <p class="about-goal">
-            มีความสนใจในการศึกษาและพัฒนาความรู้
-            ด้านวิทยาการคอมพิวเตอร์ โดยเฉพาะ Data Science
-            และ Machine Learning เพื่อเรียนรู้การนำเทคโนโลยี
-            มาประยุกต์ใช้ในการวิเคราะห์ข้อมูลและแก้ไขปัญหาจริง
-            พร้อมพัฒนาทักษะและประสบการณ์อย่างต่อเนื่อง
-        </p>
-
-    </div>
-</section>
+    </section>
 
     <!-- Skills -->
     <section id="skills">
-        <h2 class="section-title">My Skills</h2>
-
-        <div class="skills-container">
-
-            <div class="skill-card">
-                <h3>Python</h3>
-                <p>Programming</p>
+        <div class="section-heading">
+            <span class="section-number">02 / CAPABILITIES</span>
+            <h2 class="section-title">Tools & Skills.</h2>
+        </div>
+        <p class="section-intro">เทคโนโลยีและเครื่องมือที่ได้เรียนรู้และนำมาใช้ในการทำโปรเจกต์ระหว่างการศึกษา</p>
+        <div class="skills-wrap">
+            <div class="skill-group">
+                <h3>Technical Skills</h3>
+                <ul class="skill-list">
+                    <li>
+                        <span>Python</span>
+                        <small>Programming</small>
+                    </li>
+                    <li>
+                        <span>Machine Learning</span>
+                        <small>KNN · SVM · Decision Tree</small>
+                    </li>
+                    <li>
+                        <span>Data Science</span>
+                        <small>Data Analysis</small>
+                    </li>
+                    <li>
+                        <span>HTML & CSS</span>
+                        <small>Web Development</small>
+                    </li>
+                    <li>
+                        <span>SQL</span>
+                        <small>Database</small>
+                    </li>
+                    <li>
+                        <span>VS Code / Google Colab</span>
+                        <small>Development Tools</small>
+                    </li>
+                </ul>
             </div>
-
-            <div class="skill-card">
-                <h3>Machine Learning</h3>
-                <p>KNN, SVM, Decision Tree</p>
-            </div>
-
-            <div class="skill-card">
-                <h3>Data Science</h3>
-                <p>Data Analysis</p>
-            </div>
-
-            <div class="skill-card">
-                <h3>HTML & CSS</h3>
-                <p>Web Development</p>
-            </div>
-
-            <div class="skill-card">
-                <h3>SQL</h3>
-                <p>Database</p>
-            </div>
-
-            <div class="skill-card">
-                <h3>Tools</h3>
-                <p>VS Code, Google Colab</p>
-            </div>
-        </div> <br>
-        
-        <h2 class="section-title">Soft Skills</h2>
-        <div class="skills-container">
-
-            <div class="skill-card">
-                <h3>communication</h3>
-                <p>การสื่อสาร การทำงานเป็นทีม และการทำงานร่วมกับผู้อื่น</p>
+            <div class="skill-group">
+                <h3>Working Skills</h3>
+                <ul class="skill-list">
+                    <li>
+                        <span>Communication</span>
+                        <small>การสื่อสาร</small>
+                    </li>
+                    <li>
+                        <span>Teamwork</span>
+                        <small>การทำงานเป็นทีม</small>
+                    </li>
+                    <li>
+                        <span>Collaboration</span>
+                        <small>การทำงานร่วมกับผู้อื่น</small>
+                    </li>
+                </ul>
             </div>
         </div>
     </section>
 
     <!-- Projects -->
     <section id="projects">
-        <h2 class="section-title">My Projects</h2>
-
-        <div class="project-container">
-
-            <div class="project-card">
-                <img src="Bank.jpeg" alt="Loan Approval">
-                <div class="project-info">
-                    <span class="project-label">Project 01</span>
-                    <h3>Loan Approval Prediction</h3>
-                    <p>
-                        ระบบจำแนกและทำนายผลการอนุมัติสินเชื่อ
-                        ด้วย Machine Learning
-                    </p>
-                    <p>Python / KNN / SVM / Decision Tree / Naive Bayes</p>
-                    <a href="https://loanapprovalclassification-xcv4ptbukan368b3h5mmav.streamlit.app/"target="_blank"rel="noopener noreferrer"class="btn">
-                        <i data-lucide="external-link"></i> ดูโปรเจกต์
-                    </a>
-                </div>
-            </div>
-
-            <div class="project-card">
+        <div class="section-heading">
+            <span class="section-number">03 / SELECTED WORK</span>
+            <h2 class="section-title">Projects.</h2>
+        </div>
+        <p class="section-intro">ตัวอย่างโปรเจกต์ด้าน Machine Learning และการพัฒนาเว็บแอปพลิเคชันที่ได้ลงมือทำ</p>
+        <div class="project-list">
+            <article class="project-item">
+                <img src="Bank.jpeg" alt="Loan Approval Prediction">
+                <div class="project-meta"><span>Project 01</span><span>Machine Learning</span></div>
+                <h3>Loan Approval Prediction</h3>
+                <p>ระบบจำแนกและทำนายผลการอนุมัติสินเชื่อด้วย Machine Learning</p>
+                <p class="project-tech">Python / KNN / SVM / Decision Tree / Naive Bayes</p>
+                <a class="project-link" href="https://loanapprovalclassification-xcv4ptbukan368b3h5mmav.streamlit.app/" target="_blank" rel="noopener noreferrer">View project <i data-lucide="arrow-up-right"></i></a>
+            </article>
+            <article class="project-item">
                 <img src="Flower.jpeg" alt="Flower Species Classifier">
-                <div class="project-info">
-                    <span class="project-label">Project 02</span>
-                    <h3>Flower Species Classifier</h3>
-                    <p>
-                        ระบบจำแนกชนิดของดอกไม้
-                        ด้วย Machine Learning
-                    </p>
-                    <p>Python / Support Vector Machine (SVM) + RBF Kernel + GridSearchCV </p>
-                    <a href="https://flower-svm-app-q59vzgzes8pwhvgljbzd7b.streamlit.app/"target="_blank"rel="noopener noreferrer"class="btn">
-                        <i data-lucide="external-link"></i> ดูโปรเจกต์
-                    </a>
-                </div>
-            </div>
-
-            <div class="project-card">
-                <img src="Email.jpeg" alt="Flower Species Classifier">
-                <div class="project-info">
-                    <span class="project-label">Project 03</span>
-                    <h3>Spam Detection</h3>
-                    <p>
-                        ระบบจำแนกชนิดของข้อความสแปม
-                        ด้วย Machine Learning ใช้เทคนิค Decision Tree
-                    </p>
-                    <p>Python / Decision Tree </p>
-                    <a href="https://spamdetectiontree-4zxjtitmpx7hpelzkuymgo.streamlit.app/"target="_blank"rel="noopener noreferrer"class="btn">
-                        <i data-lucide="external-link"></i> ดูโปรเจกต์
-                    </a>
-                </div>
-            </div>
-
-            <div class="project-card">
-                <img src="Car.jpeg" alt="Flower Species Classifier">
-                <div class="project-info">
-                    <span class="project-label">Project 04</span>
-                    <h3>Car Evaluation</h3>
-                    <p>
-                        ระบบประเมินคุณภาพของรถยนต์
-                        ด้วย Machine Learning ใช้เทคนิค Naive Bayes
-                    </p>
-                    <p>Python / Naive Bayes </p>
-                    <a href="https://carevaluation-bcq54pk2abucu2swtskwsf.streamlit.app/"target="_blank"rel="noopener noreferrer"class="btn">
-                        <i data-lucide="external-link"></i> ดูโปรเจกต์
-                    </a>
-                </div>
-            </div>
-
-            <div class="project-card">
-                <img src="Penguin.jpeg" alt="Flower Species Classifier">
-                <div class="project-info">
-                    <span class="project-label">Project 05</span>
-                    <h3>Penguin Classification</h3>
-                    <p>
-                        ระบบจำแนกชนิดของเพนกวิน
-                        ด้วย Machine Learning ใช้เทคนิค K-Nearest Neighbors
-                    </p>
-                    <p>Python / K-Nearest Neighbors </p>
-                    <a href="https://penguinsknn-jkqscuyxgrggmhgmzzw66c.streamlit.app/"target="_blank"rel="noopener noreferrer"class="btn">
-                        <i data-lucide="external-link"></i> ดูโปรเจกต์
-                    </a>
-                </div>
-            </div>
-
-            <div class="project-card">
-                <img src="Water.jpeg" alt="Flower Species Classifier">
-                <div class="project-info">
-                    <span class="project-label">Project 06</span>
-                    <h3>Water Quality Assessment</h3>
-                    <p>
-                        ระบบประเมินคุณภาพน้ำ
-                        ด้วย Machine Learning ใช้เทคนิค Decision Tree, Naive Bayes, KNN และ ANN 
-                        เพื่อเปรียบเทียบว่าวิธีใดทำนายคุณภาพน้ำได้ดีที่สุด
-                    </p>
-                    <p>Python / Decision Tree / Naive Bayes / KNN / ANN </p>
-                    <a href="https://water-potability-ckanvbw4jqgswtil7treeg.streamlit.app/"target="_blank"rel="noopener noreferrer"class="btn">
-                        <i data-lucide="external-link"></i> ดูโปรเจกต์
-                    </a>
-                </div>
-            </div>
-
+                <div class="project-meta"><span>Project 02</span><span>Machine Learning</span></div>
+                <h3>Flower Species Classifier</h3>
+                <p>ระบบจำแนกชนิดของดอกไม้ด้วย Machine Learning</p>
+                <p class="project-tech">Python / SVM + RBF Kernel / GridSearchCV</p>
+                <a class="project-link" href="https://flower-svm-app-q59vzgzes8pwhvgljbzd7b.streamlit.app/" target="_blank" rel="noopener noreferrer">View project <i data-lucide="arrow-up-right"></i></a>
+            </article>
+            <article class="project-item">
+                <img src="Email.jpeg" alt="Spam Detection">
+                <div class="project-meta"><span>Project 03</span><span>Machine Learning</span></div>
+                <h3>Spam Detection</h3>
+                <p>ระบบจำแนกข้อความสแปมด้วยเทคนิค Decision Tree</p>
+                <p class="project-tech">Python / Decision Tree</p>
+                <a class="project-link" href="https://spamdetectiontree-4zxjtitmpx7hpelzkuymgo.streamlit.app/" target="_blank" rel="noopener noreferrer">View project <i data-lucide="arrow-up-right"></i></a>
+            </article>
+            <article class="project-item">
+                <img src="Car.jpeg" alt="Car Evaluation">
+                <div class="project-meta"><span>Project 04</span><span>Machine Learning</span></div>
+                <h3>Car Evaluation</h3>
+                <p>ระบบประเมินคุณภาพของรถยนต์ด้วยเทคนิค Naive Bayes</p>
+                <p class="project-tech">Python / Naive Bayes</p>
+                <a class="project-link" href="https://carevaluation-bcq54pk2abucu2swtskwsf.streamlit.app/" target="_blank" rel="noopener noreferrer">View project <i data-lucide="arrow-up-right"></i></a>
+            </article>
+            <article class="project-item">
+                <img src="Penguin.jpeg" alt="Penguin Classification">
+                <div class="project-meta"><span>Project 05</span><span>Machine Learning</span></div>
+                <h3>Penguin Classification</h3>
+                <p>ระบบจำแนกชนิดของเพนกวินด้วยเทคนิค K-Nearest Neighbors</p>
+                <p class="project-tech">Python / K-Nearest Neighbors</p>
+                <a class="project-link" href="https://penguinsknn-jkqscuyxgrggmhgmzzw66c.streamlit.app/" target="_blank" rel="noopener noreferrer">View project <i data-lucide="arrow-up-right"></i></a>
+            </article>
+            <article class="project-item">
+                <img src="Water.jpeg" alt="Water Quality Assessment">
+                <div class="project-meta"><span>Project 06</span><span>Machine Learning</span></div>
+                <h3>Water Quality Assessment</h3>
+                <p>ระบบประเมินคุณภาพน้ำและเปรียบเทียบประสิทธิภาพของหลายโมเดล</p>
+                <p class="project-tech">Python / Decision Tree / Naive Bayes / KNN / ANN</p>
+                <a class="project-link" href="https://water-potability-ckanvbw4jqgswtil7treeg.streamlit.app/" target="_blank" rel="noopener noreferrer">View project <i data-lucide="arrow-up-right"></i></a>
+            </article>
         </div>
     </section>
 
     <!-- Education -->
     <section id="education">
-        <h2 class="section-title">Education</h2>
-
-        <div class="education-box">
-            <h3><i data-lucide="book-open"></i> ระดับชั้นอนุบาล-ประถมศึกษา</h3>
-            <p>โรงเรียนบ้านหนองบัวเงินหนองบัวทอง</p>
-            <br>
-
-            <h3><i data-lucide="school"></i> ระดับชั้นมัธยมศึกษาตอนต้น</h3>
-            <p>โรงเรียนประจักษ์ศิลปาคาร</p>
-            <br>
-
-            <h3><i data-lucide="school"></i> ระดับชั้นมัธยมศึกษาตอนปลาย</h3>
-            <p>โรงเรียนประจักษ์ศิลปาคาร</p>
-            <br>
-
-            <h3><i data-lucide="graduation-cap"></i> ระดับปริญญาตรี</h3>
-            <p>คณะวิทยาศาสตร์</p>
-            <p>สาขาวิทยาการคอมพิวเตอร์</p>
-            <p>กลุ่มวิชา Data Science</p>
-            <p>มหาวิทยาลัย : มหาวิทยาลัยราชภัฏอุดรธานี</p>
-            <br>
+        <div class="section-heading">
+            <span class="section-number">04 / BACKGROUND</span>
+            <h2 class="section-title">Education.</h2>
+        </div>
+        <div class="education-list">
+            <div class="education-item">
+                <span class="education-level">ปัจจุบัน</span>
+                <div>
+                    <h3>ระดับปริญญาตรี</h3>
+                    <p>คณะวิทยาศาสตร์ · สาขาวิทยาการคอมพิวเตอร์ · กลุ่มวิชา Data Science</p>
+                    <p>มหาวิทยาลัยราชภัฏอุดรธานี</p>
+                </div>
+            </div>
+            <div class="education-item">
+                <span class="education-level">มัธยมศึกษาตอนปลาย</span>
+                <div>
+                    <h3>โรงเรียนประจักษ์ศิลปาคาร</h3>
+                    <p>ระดับชั้นมัธยมศึกษาตอนปลาย</p>
+                </div>
+            </div>
+            <div class="education-item">
+                <span class="education-level">มัธยมศึกษาตอนต้น</span>
+                <div>
+                    <h3>โรงเรียนประจักษ์ศิลปาคาร</h3>
+                    <p>ระดับชั้นมัธยมศึกษาตอนต้น</p>
+                </div>
+            </div>
+            <div class="education-item">
+                <span class="education-level">อนุบาล – ประถมศึกษา</span>
+                <div>
+                    <h3>โรงเรียนบ้านหนองบัวเงินหนองบัวทอง</h3>
+                    <p>ระดับชั้นอนุบาลและประถมศึกษา</p>
+                </div>
+            </div>
         </div>
     </section>
 
 
-<!-- Activities -->
-<section id="activities">
-    <h2 class="section-title">Activities & Experiences</h2>
-
-    <p class="activity-description">
-        รวบรวมกิจกรรม ประสบการณ์ และการเข้าร่วมงานต่าง ๆ
-        ที่ได้เรียนรู้และพัฒนาตนเองระหว่างการศึกษา
-    </p>
-
-    <div class="activity-container">
-
-                <!-- Activity 1 -->
-        <div class="activity-card">
-            <img src="certificate2.png" alt="กิจกรรมที่ 1">
-
-            <div class="activity-info">
-                <h3>เกียรติบัตร</h3>
-                <p class="activity-date">ปี พ.ศ. 2568</p>
-                <p>
-                    ได้รับการสอบผ่านภาษาอังกฤษในระดับ B1 
-                </p>
-            </div>
+    <!-- Activities -->
+    <section id="activities">
+        <div class="section-heading">
+            <span class="section-number">05 / BEYOND CLASSROOM</span>
+            <h2 class="section-title">Activities & Experiences.</h2>
         </div>
-
-                <!-- Activity 2 -->
-        <div class="activity-card">
-            <img src="certificate1.jpg" alt="กิจกรรมที่ 2">
-
-            <div class="activity-info">
-                <h3>เกียรติบัตร</h3>
-                <p class="activity-date">ปี พ.ศ. 2568</p>
-                <p>
-                    ได้รับรางวัลรองชนะเลิศอันดับ 2 การพัฒนาโปรแกรม AI-Machine Learning
-                    โดยใช้โมเดล Deep Learning เพื่อตรวจจับและแยกประเภท Hand Pose Classifier
-                    ด้วยโปรแกรม Pictoblox Ai หัวข้อ "มือวิเศษ"
-                </p>
-            </div>
+        <p class="section-intro">กิจกรรมและประสบการณ์ที่ได้เรียนรู้ รวมถึงโอกาสในการทำงานร่วมกับผู้อื่นระหว่างการศึกษา</p>
+        <div class="activity-list">
+            <article class="activity-item">
+                <img src="certificate2.png" alt="เกียรติบัตร">
+                <div>
+                    <h3>เกียรติบัตร</h3>
+                    <div class="activity-date">พ.ศ. 2568</div>
+                    <p>สอบผ่านภาษาอังกฤษในระดับ B1</p>
+                </div>
+            </article>
+            <article class="activity-item">
+                <img src="certificate1.jpg" alt="เกียรติบัตร">
+                <div>
+                    <h3>เกียรติบัตร</h3>
+                    <div class="activity-date">พ.ศ. 2568</div>
+                    <p>ได้รับรางวัลรองชนะเลิศอันดับ 2 การพัฒนาโปรแกรม AI-Machine Learning โดยใช้โมเดล Deep Learning เพื่อตรวจจับและแยกประเภท Hand Pose Classifier ด้วยโปรแกรม Pictoblox AI หัวข้อ "มือวิเศษ"</p>
+                </div>
+            </article>
+            <article class="activity-item">
+                <img src="WangDaeng.jpg" alt="วังแดงเกมส์ ครั้งที่ 34">
+                <div>
+                    <h3>วังแดงเกมส์ ครั้งที่ 34</h3>
+                    <div class="activity-date">พ.ศ. 2567</div>
+                    <p>เข้าร่วมการแข่งขันกีฬาภายในมหาวิทยาลัย ร่วมเดินขบวนและเป็นผู้แทนสาขาวิทยาการคอมพิวเตอร์ในการถือป้ายสาขาวิชา</p>
+                </div>
+            </article>
+            <article class="activity-item">
+                <img src="mentor2.jpg" alt="วันวิทยาศาสตร์">
+                <div>
+                    <h3>วันวิทยาศาสตร์</h3>
+                    <div class="activity-date">พ.ศ. 2567</div>
+                    <p>เป็นผู้ช่วยสอนและดูแลนักเรียนที่เข้าร่วมกิจกรรมวันวิทยาศาสตร์</p>
+                </div>
+            </article>
+            <article class="activity-item">
+                <img src="speaker.jpeg" alt="พิธีกรวันไหว้ครู">
+                <div>
+                    <h3>พิธีกรวันไหว้ครู</h3>
+                    <div class="activity-date">พ.ศ. 2568</div>
+                    <p>ทำหน้าที่เป็นพิธีกรในงานวันไหว้ครูของสาขาวิทยาการคอมพิวเตอร์</p>
+                </div>
+            </article>
+            <article class="activity-item">
+                <img src="design1.jpeg" alt="ออกแบบซุ้มงานรับปริญญา">
+                <div>
+                    <h3>ออกแบบซุ้มงานรับปริญญา</h3>
+                    <div class="activity-date">พ.ศ. 2569</div>
+                    <p>ออกแบบซุ้มงานรับปริญญาของสาขาวิทยาการคอมพิวเตอร์ และทำหน้าที่ Head Designer</p>
+                </div>
+            </article>
+            <article class="activity-item">
+                <img src="design2.JPG" alt="ออกแบบซุ้มงานบายเนียร์รุ่นพี่">
+                <div>
+                    <h3>ออกแบบซุ้มงานบายเนียร์รุ่นพี่</h3>
+                    <div class="activity-date">พ.ศ. 2569</div>
+                    <p>ออกแบบซุ้มงานบายเนียร์ของสาขาวิทยาการคอมพิวเตอร์ และทำหน้าที่ Head Designer</p>
+                </div>
+            </article>
         </div>
+    </section>
 
-        <!-- Activity 3 -->
-        <div class="activity-card">
-            <img src="WangDaeng.jpg" alt="กิจกรรมที่ 3">
 
-            <div class="activity-info">
-                <h3>วังแดงเกมส์ ครั้งที่34</h3>
-                <p class="activity-date">ปี พ.ศ. 2567</p>
-                <p>
-                   ได้เข้าร่วมกิจกรรมการแข่งขันกีฬาภายในมหาวิทยาลัย
-                    ได้ร่วมเดินขบวน และรับหน้าที่เป็นนผู้แทนสาขาวิทยาการคอมพิวเตอร์ในการถือป้ายสาขาวิชา
-                </p>
-            </div>
+    <!-- Contact -->
+    <section id="contact">
+        <div class="section-heading">
+            <span class="section-number">06 / GET IN TOUCH</span>
+            <h2 class="section-title">Contact.</h2>
         </div>
-
-        <!-- Activity 4 -->
-        <div class="activity-card">
-            <img src="mentor2.jpg" alt="กิจกรรมที่ 4">
-
-            <div class="activity-info">
-                <h3>วันวิทยาศาสตร์</h3>
-                <p class="activity-date">ปี พ.ศ. 2567</p>
-                <p>
-                    ได้ร่วมกิจกรรมวันวิทยาศาสตร์
-                    ได้รับหน้าที่เป็นผู้ช่วยสอนและเฝ้าดูแลนักเรียนที่เข้าร่วมกิจกรรม
-                </p>
-            </div>
-        </div>
-
-        <!-- Activity 5 -->
-        <div class="activity-card">
-            <img src="speaker.jpeg" alt="กิจกรรมที่ 5">
-
-            <div class="activity-info">
-                <h3>พิธีกรวันไหว้ครู</h3>
-                <p class="activity-date">ปี พ.ศ. 2568</p>
-                <p>
-                    ได้รับหน้าที่เป็นพิธีกรในงานวันไหว้ครูของสาขาวิทยาการคอมพิวเตอร์
-                </p>
-            </div>
-        </div>
-
-        <!-- Activity 6 -->
-        <div class="activity-card">
-            <img src="design1.jpeg" alt="กิจกรรมที่ 6">
-
-            <div class="activity-info">
-                <h3>ออกแบบซุ้มงานรับปริญญา</h3>
-                <p class="activity-date">ปี พ.ศ. 2569</p>
-                <p>
-                    ได้รับหน้าที่เป็นผู้ออกแบบซุ้มงานรับปริญญาของสาขาวิทยาการคอมพิวเตอร์
-                    และเป็นเฮดดีไซน์เนอร์ในการออกแบบซุ้มงานรับปริญญา
-                </p>
-            </div>
-        </div>
-
-        <!-- Activity 7 -->
-        <div class="activity-card">
-            <img src="design2.JPG" alt="กิจกรรมที่ 7">
-
-            <div class="activity-info">
-                <h3>ออกแบบซุ้มงานบายเนียร์รุ่นพี่</h3>
-                <p class="activity-date">ปี พ.ศ. 2569</p>
-                <p>
-                    ได้รับหน้าที่เป็นผู้ออกแบบซุ้มงานบายเนียร์รุ่นพี่ของสาขาวิทยาการคอมพิวเตอร์
-                    และเป็นเฮดดีไซน์เนอร์ในการออกแบบซุ้มงานบายเนียร์
-                </p>
-            </div>
-        </div>
-
-    </div>
-</section>
-
-
-<!-- Contact -->
-<section id="contact">
-    <h2 class="section-title"><i data-lucide="mail"></i> Contact Me</h2>
-
-    <p class="contact-description">
-        ช่องทางการติดต่อและติดตามผลงานของฉัน
-    </p>
-
-    <div class="contact-container">
-
-        <!-- Email -->
-        <a href="mailto:snewatchira@gmail.com"
-           class="contact-card">
-            <div class="contact-icon"><i data-lucide="mail"></i></div>
+        <div class="contact-layout">
+            <p class="contact-statement">มีโปรเจกต์หรือไอเดียที่อยากพูดคุยกันไหม?<br><span>Let's connect.</span></p>
             <div>
-                <h3>Email</h3>
-                <p>snewatchira@gmail.com</p>
-            </div>
-        </a>
-
-        <!-- Facebook -->
-        <a href="https://www.facebook.com/watchira.fongcham?locale=th_TH" target="_blank"
-           class="contact-card">
-            <div class="contact-icon"><i data-lucide="facebook"></i></div>
-            <div>
-                <h3>Facebook</h3>
-                <p>Watchira Fongcham</p>
-            </div>
-        </a>
-
-        <!-- Instagram -->
-        <a href="https://www.instagram.com/_snexx/"
-           target="_blank"
-           rel="noopener noreferrer"
-           class="contact-card">
-            <div class="contact-icon"><i data-lucide="instagram"></i></div>
-            <div>
-                <h3>Instagram</h3>
-                <p>_snexx</p>
-            </div>
-        </a>
-
-        <!-- Line -->
-        <div class="contact-card">
-            <div class="contact-icon"><i data-lucide="message-circle"></i></div>
-            <div>
-                <h3>Line ID</h3>
-                <p>0633292447</p>
+                <div class="contact-details">
+                    <a class="contact-row" href="mailto:snewatchira@gmail.com">
+                        <span>Email</span>
+                        <span>snewatchira@gmail.com</span>
+                    </a>
+                    <a
+                        class="contact-row"
+                        href="https://www.facebook.com/watchira.fongcham?locale=th_TH"
+                        target="_blank"
+                        rel="noopener noreferrer">
+                        <span>Facebook</span>
+                        <span>Watchira Fongcham ↗</span>
+                    </a>
+                    <a
+                        class="contact-row"
+                        href="https://www.instagram.com/_snexx/"
+                        target="_blank"
+                        rel="noopener noreferrer">
+                        <span>Instagram</span>
+                        <span>@_snexx ↗</span>
+                    </a>
+                    
+                    <button class="contact-row" type="button" id="line-open-contact">
+                        <span>LINE</span>
+                        <span>Scan QR↗</span>
+                    </button>
+                    <a
+                        class="contact-row"
+                        href="https://github.com/Snex05"
+                        target="_blank"
+                        rel="noopener noreferrer">
+                        <span>GitHub</span>
+                        <span>Snex05 ↗</span>
+                    </a>
+                    
+                    <a class="contact-row" href="Resume_Watchira.pdf" download>
+                        <span>Resume</span>
+                        <span>Download PDF ↓</span>
+                    </a>
+                    <a class="contact-row" href="tel:0633292447">
+                        <span>Phone</span>
+                        <span>063-329-2447</span>
+                    </a>
+                </div>
+                <p class="contact-location">Based in Udon Thani, Thailand</p>
             </div>
         </div>
-
-        <!-- GitHub -->
-        <a href="https://github.com/Snex05"
-           target="_blank"
-           rel="noopener noreferrer"
-           class="contact-card">
-            <div class="contact-icon"><i data-lucide="github"></i></div>
-            <div>
-                <h3>GitHub</h3>
-                <p>Snex05</p>
-            </div>
-        </a>
-
-        <!-- Phone -->
-        <a href="tel:0633292447"
-           class="contact-card">
-            <div class="contact-icon"><i data-lucide="phone"></i></div>
-            <div>
-                <h3>Phone</h3>
-                <p>063-329-2447</p>
-            </div>
-        </a>
-
-    </div>
-
-    <!-- Location -->
-    <div class="location-box">
-        <h3><i data-lucide="map-pin"></i> Location</h3>
-        <p>อุดรธานี ประเทศไทย</p>
-    </div>
-
-    <p class="contact-footer">
-        Feel free to contact me
-    </p>
-</section>
-
+    </section>
     <footer>
-        <p>© 2026 My Portfolio | Designed by Me</p>
+        <span>© 2026 Watchira Fongkam</span>
+        <span>Portfolio · Computer Science / Data Science</span>
     </footer>
+    <button class="back-top" id="back-top" type="button" aria-label="Back to top">
+        <i data-lucide="arrow-up"></i>
+    </button>
+    <div class="dialog-backdrop" id="line-dialog" role="dialog" aria-modal="true" aria-labelledby="line-dialog-title">
+        <div class="dialog-panel">
+            <button class="dialog-close" id="line-close" type="button" aria-label="Close">×</button>
+            <h2 id="line-dialog-title">Add Friend on LINE</h2>
+            <p>สแกน QR Code เพื่อเพิ่มเพื่อนใน LINE</p>
+            <img
+                class="line-qr"
+                id="line-qr-image"
+                src="Line_QR.png"
+                alt="LINE QR Code"
+                onerror="this.style.display='none';document.getElementById('qr-missing').style.display='block'">
+            <div class="qr-missing" id="qr-missing">
+                กรุณาเพิ่มรูป QR Code โดยวางไฟล์ <strong>Line_QR.png</strong> ไว้ในโฟลเดอร์เดียวกับ index.html
+            </div>
+            <p>เพิ่มเพื่อนใน LINE ด้วย QR Code นี้</p>
+        </div>
+    </div>
 
-<script>
-    if (window.lucide) {
-        lucide.createIcons();
-    }
-</script>
+    <script>
+        if (window.lucide) lucide.createIcons();
+
+        // Theme switcher: remembers the visitor's choice
+        const themeButton = document.getElementById('theme-toggle');
+        const themeLabel = themeButton.querySelector('span');
+
+        function applyTheme(theme) {
+            document.body.dataset.theme = theme;
+            themeLabel.textContent = theme === 'light' ? 'Dark mode' : 'Light mode';
+
+            try {
+                localStorage.setItem('portfolio-theme', theme);
+            } catch (e) {}
+        }
+
+        let savedTheme = 'dark';
+        try {
+            savedTheme = localStorage.getItem('portfolio-theme') || 'dark';
+        } catch (e) {}
+
+        applyTheme(savedTheme);
+        themeButton.addEventListener('click', () =>
+            applyTheme(document.body.dataset.theme === 'light' ? 'dark' : 'light')
+        );
+
+        // LINE QR popup
+        const lineDialog = document.getElementById('line-dialog');
+        const openLineDialog = () => lineDialog.classList.add('is-open');
+        const closeLineDialog = () => lineDialog.classList.remove('is-open');
+
+        document.getElementById('line-open-contact').addEventListener('click', openLineDialog);
+        document.getElementById('line-close').addEventListener('click', closeLineDialog);
+        lineDialog.addEventListener('click', event => {
+            if (event.target === lineDialog) closeLineDialog();
+        });
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape') closeLineDialog();
+        });
+
+        // Back to top button
+        const backTop = document.getElementById('back-top');
+        window.addEventListener('scroll', () =>
+            backTop.classList.toggle('visible', window.scrollY > 500)
+        );
+        backTop.addEventListener('click', () =>
+            window.scrollTo({ top: 0, behavior: 'smooth' })
+        );
+        if (window.lucide) lucide.createIcons();
+    </script>
 </body>
 </html>
