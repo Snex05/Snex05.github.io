@@ -396,6 +396,27 @@
             width: 145px;
             height: 120px;
             object-fit: cover;
+            position: relative;
+            z-index: 1;
+            transform-origin: left center;
+            transition: transform .25s ease, box-shadow .25s ease;
+            cursor: zoom-in;
+        }
+        @media(hover:hover) and (pointer:fine) {
+            .activity-item img:hover {
+                transform: scale(2.2);
+                object-fit: contain;
+                background: #fff;
+                z-index: 5;
+                box-shadow: 0 8px 24px rgba(0,0,0,.35);
+            }
+        }
+        .activity-item img:active {
+            transform: scale(2.2);
+            object-fit: contain;
+            background: #fff;
+            z-index: 5;
+            box-shadow: 0 8px 24px rgba(0,0,0,.35);
         }
         .activity-item h3 {
             font-size: 17px;
@@ -927,7 +948,7 @@
         <p class="section-intro">ตัวอย่างโปรเจกต์ด้าน Machine Learning และการพัฒนาเว็บแอปพลิเคชันที่ได้ลงมือทำ</p>
         <div class="project-list">
             <article class="project-item">
-                <img src="Bank.jpeg" alt="Loan Approval Prediction">
+                <img src="Bank2.jpeg" alt="Loan Approval Prediction">
                 <div class="project-meta"><span>Project 01</span><span>Machine Learning</span></div>
                 <h3>Loan Approval Prediction</h3>
                 <p>ระบบจำแนกและทำนายผลการอนุมัติสินเชื่อด้วย Machine Learning</p>
@@ -935,7 +956,7 @@
                 <a class="project-link" href="https://loanapprovalclassification-xcv4ptbukan368b3h5mmav.streamlit.app/" target="_blank" rel="noopener noreferrer">View project <i data-lucide="arrow-up-right"></i></a>
             </article>
             <article class="project-item">
-                <img src="Flower.jpeg" alt="Flower Species Classifier">
+                <img src="Flower2.jpeg" alt="Flower Species Classifier">
                 <div class="project-meta"><span>Project 02</span><span>Machine Learning</span></div>
                 <h3>Flower Species Classifier</h3>
                 <p>ระบบจำแนกชนิดของดอกไม้ด้วย Machine Learning</p>
@@ -943,7 +964,7 @@
                 <a class="project-link" href="https://flower-svm-app-q59vzgzes8pwhvgljbzd7b.streamlit.app/" target="_blank" rel="noopener noreferrer">View project <i data-lucide="arrow-up-right"></i></a>
             </article>
             <article class="project-item">
-                <img src="Email.jpeg" alt="Spam Detection">
+                <img src="Gmail.png" alt="Spam Detection">
                 <div class="project-meta"><span>Project 03</span><span>Machine Learning</span></div>
                 <h3>Spam Detection</h3>
                 <p>ระบบจำแนกข้อความสแปมด้วยเทคนิค Decision Tree</p>
@@ -959,7 +980,7 @@
                 <a class="project-link" href="https://carevaluation-bcq54pk2abucu2swtskwsf.streamlit.app/" target="_blank" rel="noopener noreferrer">View project <i data-lucide="arrow-up-right"></i></a>
             </article>
             <article class="project-item">
-                <img src="Penguin.jpeg" alt="Penguin Classification">
+                <img src="Penguin2.jpeg" alt="Penguin Classification">
                 <div class="project-meta"><span>Project 05</span><span>Machine Learning</span></div>
                 <h3>Penguin Classification</h3>
                 <p>ระบบจำแนกชนิดของเพนกวินด้วยเทคนิค K-Nearest Neighbors</p>
@@ -967,7 +988,7 @@
                 <a class="project-link" href="https://penguinsknn-jkqscuyxgrggmhgmzzw66c.streamlit.app/" target="_blank" rel="noopener noreferrer">View project <i data-lucide="arrow-up-right"></i></a>
             </article>
             <article class="project-item">
-                <img src="Water.jpeg" alt="Water Quality Assessment">
+                <img src="Water2.jpeg" alt="Water Quality Assessment">
                 <div class="project-meta"><span>Project 06</span><span>Machine Learning</span></div>
                 <h3>Water Quality Assessment</h3>
                 <p>ระบบประเมินคุณภาพน้ำและเปรียบเทียบประสิทธิภาพของหลายโมเดล</p>
@@ -1170,25 +1191,15 @@
     <script>
         if (window.lucide) lucide.createIcons();
 
-        // Theme switcher: remembers the visitor's choice
         const themeButton = document.getElementById('theme-toggle');
         const themeLabel = themeButton.querySelector('span');
 
         function applyTheme(theme) {
             document.body.dataset.theme = theme;
             themeLabel.textContent = theme === 'light' ? 'Dark mode' : 'Light mode';
-
-            try {
-                localStorage.setItem('portfolio-theme', theme);
-            } catch (e) {}
         }
 
-        let savedTheme = 'dark';
-        try {
-            savedTheme = localStorage.getItem('portfolio-theme') || 'dark';
-        } catch (e) {}
-
-        applyTheme(savedTheme);
+        applyTheme('light');
         themeButton.addEventListener('click', () =>
             applyTheme(document.body.dataset.theme === 'light' ? 'dark' : 'light')
         );
