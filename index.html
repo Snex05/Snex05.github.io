@@ -70,6 +70,29 @@
             border-color: var(--blue);
             color: var(--blue);
         }
+        .language-toggle {
+            display: flex;
+            border: 1px solid var(--line);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+        .language-toggle button {
+            border: 0;
+            background: transparent;
+            color: var(--ink);
+            padding: 8px 9px;
+            cursor: pointer;
+            font: inherit;
+            font-size: 12px;
+        }
+        .language-toggle button[aria-pressed="true"] {
+            background: var(--blue);
+            color: #082033;
+            font-weight: 600;
+        }
+        body[data-theme="light"] .language-toggle button[aria-pressed="true"] {
+            color: #fff;
+        }
         nav ul li a {
             text-decoration: none;
             color: #cbd5e1;
@@ -641,6 +664,16 @@
         }
         /* Responsive */
         @media(max-width:1024px) {
+            nav {
+                padding-left: 5%;
+                padding-right: 5%;
+            }
+            nav ul {
+                gap: 14px;
+            }
+            nav ul li a {
+                font-size: 12px;
+            }
             section {
                 padding-left: 7%;
                 padding-right: 7%;
@@ -794,28 +827,34 @@
         <div class="logo">SNEX.io</div>
         <ul>
             <li>
-                <a href="#home">Home</a>
+                <a href="#home" data-i18n="nav.home">Home</a>
             </li>
             <li>
-                <a href="#about">About</a>
+                <a href="#about" data-i18n="nav.about">About</a>
             </li>
             <li>
-                <a href="#skills">Skills</a>
+                <a href="#skills" data-i18n="nav.skills">Skills</a>
             </li>
             <li>
-                <a href="#projects">Projects</a>
+                <a href="#projects" data-i18n="nav.projects">Projects</a>
             </li>
             <li>
-                <a href="#education">Education</a>
+                <a href="#education" data-i18n="nav.education">Education</a>
             </li>
             <li>
-                <a href="#activities">Activities</a>
+                <a href="#activities" data-i18n="nav.activities">Activities</a>
             </li>
             <li>
-                <a href="#contact">Contact</a>
+                <a href="#contact" data-i18n="nav.contact">Contact</a>
             </li>
             <li>
-                <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch color theme"><i data-lucide="sun-moon"></i> <span>Light mode</span></button>
+                <div class="language-toggle" role="group" aria-label="Language" data-i18n-aria-label="language.label">
+                    <button type="button" data-set-language="th" aria-pressed="true">TH</button>
+                    <button type="button" data-set-language="en" aria-pressed="false">EN</button>
+                </div>
+            </li>
+            <li>
+                <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch color theme" data-i18n-aria-label="theme.aria"><i data-lucide="sun-moon"></i> <span>โหมดมืด</span></button>
             </li>
         </ul>
     </nav>
@@ -823,9 +862,9 @@
     <!-- Home -->
     <section id="home">
         <div class="home-text">
-            <h1>นาย วัชชิระ ฟองคำ</h1>
-            <h2>Computer Science Student</h2>
-            <p>
+            <h1 data-i18n="home.name">นาย วัชชิระ ฟองคำ</h1>
+            <h2 data-i18n="home.role">นักศึกษาสาขาวิทยาการคอมพิวเตอร์</h2>
+            <p data-i18n="home.intro">
                 นักศึกษาสาขาวิทยาการคอมพิวเตอร์
                 ที่มีความสนใจด้าน Data Science,
                 Machine Learning และการพัฒนาเว็บไซต์
@@ -834,7 +873,8 @@
         </div>
         <div>
             <img src="Snex01.jpg"
-                 alt="My Profile"
+                 alt="รูปโปรไฟล์"
+                 data-i18n-alt="alt.profile"
                  class="profile-img">
         </div>
     </section>
@@ -842,34 +882,34 @@
     <!-- About -->
     <section id="about">
         <div class="section-heading">
-            <span class="section-number">01 / PROFILE</span>
-            <h2 class="section-title">About Me.</h2>
+            <span class="section-number" data-i18n="about.section">01 / ประวัติ</span>
+            <h2 class="section-title" data-i18n="about.heading">เกี่ยวกับฉัน</h2>
         </div>
         <div class="about-layout">
-            <p class="about-lead">Hello, I'm <span>Watchira Fongkam.</span><br>Computer Science Student with an interest in Data Science.</p>
+            <p class="about-lead" data-i18n-html="about.lead">สวัสดีครับ ผม <span>วัชชิระ ฟองคำ</span><br>นักศึกษาวิทยาการคอมพิวเตอร์ที่สนใจด้าน Data Science</p>
             <div class="about-copy">
-                <p>ผมเป็นนักศึกษาสาขาวิทยาการคอมพิวเตอร์ ที่สนใจการนำข้อมูลและเทคโนโลยีมาประยุกต์ใช้เพื่อทำความเข้าใจและแก้ไขปัญหา โดยให้ความสนใจเป็นพิเศษกับ Data Science, Machine Learning และการพัฒนาเว็บไซต์</p>
-                <p>ปัจจุบันกำลังเรียนรู้ผ่านการทำโปรเจกต์ ตั้งแต่การเตรียมข้อมูล ทดลองใช้โมเดล ไปจนถึงการพัฒนาเว็บแอปพลิเคชันเพื่อให้ผู้ใช้ทดลองใช้งานได้จริง</p>
+                <p data-i18n="about.paragraph1">ผมเป็นนักศึกษาสาขาวิทยาการคอมพิวเตอร์ ที่สนใจการนำข้อมูลและเทคโนโลยีมาประยุกต์ใช้เพื่อทำความเข้าใจและแก้ไขปัญหา โดยให้ความสนใจเป็นพิเศษกับ Data Science, Machine Learning และการพัฒนาเว็บไซต์</p>
+                <p data-i18n="about.paragraph2">ปัจจุบันกำลังเรียนรู้ผ่านการทำโปรเจกต์ ตั้งแต่การเตรียมข้อมูล ทดลองใช้โมเดล ไปจนถึงการพัฒนาเว็บแอปพลิเคชันเพื่อให้ผู้ใช้ทดลองใช้งานได้จริง</p>
                 <div class="about-facts">
                     <div class="fact">
-                        <span class="fact-label">Faculty</span>
-                        <span class="fact-value">วิทยาศาสตร์</span>
+                        <span class="fact-label" data-i18n="about.facultyLabel">คณะ</span>
+                        <span class="fact-value" data-i18n="about.faculty">วิทยาศาสตร์</span>
                     </div>
                     <div class="fact">
-                        <span class="fact-label">Major</span>
-                        <span class="fact-value">วิทยาการคอมพิวเตอร์</span>
+                        <span class="fact-label" data-i18n="about.majorLabel">สาขา</span>
+                        <span class="fact-value" data-i18n="about.major">วิทยาการคอมพิวเตอร์</span>
                     </div>
                     <div class="fact">
-                        <span class="fact-label">Focus</span>
+                        <span class="fact-label" data-i18n="about.focusLabel">ความสนใจ</span>
                         <span class="fact-value">Data Science</span>
                     </div>
                     <div class="fact">
-                        <span class="fact-label">Year</span>
-                        <span class="fact-value">ปีที่ 3</span>
+                        <span class="fact-label" data-i18n="about.yearLabel">ชั้นปี</span>
+                        <span class="fact-value" data-i18n="about.year">ปีที่ 3</span>
                     </div>
                     <div class="fact">
-                        <span class="fact-label">University</span>
-                        <span class="fact-value">มหาวิทยาลัยราชภัฏอุดรธานี</span>
+                        <span class="fact-label" data-i18n="about.universityLabel">มหาวิทยาลัย</span>
+                        <span class="fact-value" data-i18n="about.university">มหาวิทยาลัยราชภัฏอุดรธานี</span>
                     </div>
                 </div>
                 <div class="interests">
@@ -885,17 +925,17 @@
     <!-- Skills -->
     <section id="skills">
         <div class="section-heading">
-            <span class="section-number">02 / CAPABILITIES</span>
-            <h2 class="section-title">Tools & Skills.</h2>
+            <span class="section-number" data-i18n="skills.section">02 / ความสามารถ</span>
+            <h2 class="section-title" data-i18n="skills.heading">เครื่องมือและทักษะ</h2>
         </div>
-        <p class="section-intro">เทคโนโลยีและเครื่องมือที่ได้เรียนรู้และนำมาใช้ในการทำโปรเจกต์ระหว่างการศึกษา</p>
+        <p class="section-intro" data-i18n="skills.intro">เทคโนโลยีและเครื่องมือที่ได้เรียนรู้และนำมาใช้ในการทำโปรเจกต์ระหว่างการศึกษา</p>
         <div class="skills-wrap">
             <div class="skill-group">
-                <h3>Technical Skills</h3>
+                <h3 data-i18n="skills.technical">ทักษะด้านเทคนิค</h3>
                 <ul class="skill-list">
                     <li>
                         <span>Python</span>
-                        <small>Programming</small>
+                        <small data-i18n="skills.programming">การเขียนโปรแกรม</small>
                     </li>
                     <li>
                         <span>Machine Learning</span>
@@ -903,36 +943,36 @@
                     </li>
                     <li>
                         <span>Data Science</span>
-                        <small>Data Analysis</small>
+                        <small data-i18n="skills.analysis">การวิเคราะห์ข้อมูล</small>
                     </li>
                     <li>
                         <span>HTML & CSS</span>
-                        <small>Web Development</small>
+                        <small data-i18n="skills.web">การพัฒนาเว็บไซต์</small>
                     </li>
                     <li>
                         <span>SQL</span>
-                        <small>Database</small>
+                        <small data-i18n="skills.database">ฐานข้อมูล</small>
                     </li>
                     <li>
                         <span>VS Code / Google Colab</span>
-                        <small>Development Tools</small>
+                        <small data-i18n="skills.tools">เครื่องมือพัฒนา</small>
                     </li>
                 </ul>
             </div>
             <div class="skill-group">
-                <h3>Working Skills</h3>
+                <h3 data-i18n="skills.working">ทักษะการทำงาน</h3>
                 <ul class="skill-list">
                     <li>
-                        <span>Communication</span>
-                        <small>การสื่อสาร</small>
+                        <span data-i18n="skills.communication">การสื่อสาร</span>
+                        <small data-i18n="skills.communication">การสื่อสาร</small>
                     </li>
                     <li>
-                        <span>Teamwork</span>
-                        <small>การทำงานเป็นทีม</small>
+                        <span data-i18n="skills.teamwork">การทำงานเป็นทีม</span>
+                        <small data-i18n="skills.teamwork">การทำงานเป็นทีม</small>
                     </li>
                     <li>
-                        <span>Collaboration</span>
-                        <small>การทำงานร่วมกับผู้อื่น</small>
+                        <span data-i18n="skills.collaboration">การทำงานร่วมกับผู้อื่น</span>
+                        <small data-i18n="skills.collaboration">การทำงานร่วมกับผู้อื่น</small>
                     </li>
                 </ul>
             </div>
@@ -942,58 +982,58 @@
     <!-- Projects -->
     <section id="projects">
         <div class="section-heading">
-            <span class="section-number">03 / SELECTED WORK</span>
-            <h2 class="section-title">Projects.</h2>
+            <span class="section-number" data-i18n="projects.section">03 / ผลงาน</span>
+            <h2 class="section-title" data-i18n="projects.heading">โปรเจกต์</h2>
         </div>
-        <p class="section-intro">ตัวอย่างโปรเจกต์ด้าน Machine Learning และการพัฒนาเว็บแอปพลิเคชันที่ได้ลงมือทำ</p>
+        <p class="section-intro" data-i18n="projects.intro">ตัวอย่างโปรเจกต์ด้าน Machine Learning และการพัฒนาเว็บแอปพลิเคชันที่ได้ลงมือทำ</p>
         <div class="project-list">
             <article class="project-item">
                 <img src="Bank2.jpeg" alt="Loan Approval Prediction">
                 <div class="project-meta"><span>Project 01</span><span>Machine Learning</span></div>
                 <h3>Loan Approval Prediction</h3>
-                <p>ระบบจำแนกและทำนายผลการอนุมัติสินเชื่อด้วย Machine Learning</p>
+                <p data-i18n="projects.loan">ระบบจำแนกและทำนายผลการอนุมัติสินเชื่อด้วย Machine Learning</p>
                 <p class="project-tech">Python / KNN / SVM / Decision Tree / Naive Bayes</p>
-                <a class="project-link" href="https://loanapprovalclassification-xcv4ptbukan368b3h5mmav.streamlit.app/" target="_blank" rel="noopener noreferrer">View project <i data-lucide="arrow-up-right"></i></a>
+                <a class="project-link" href="https://loanapprovalclassification-xcv4ptbukan368b3h5mmav.streamlit.app/" target="_blank" rel="noopener noreferrer"><span data-i18n="projects.view">ดูโปรเจกต์</span> <i data-lucide="arrow-up-right"></i></a>
             </article>
             <article class="project-item">
                 <img src="Flower2.jpeg" alt="Flower Species Classifier">
                 <div class="project-meta"><span>Project 02</span><span>Machine Learning</span></div>
                 <h3>Flower Species Classifier</h3>
-                <p>ระบบจำแนกชนิดของดอกไม้ด้วย Machine Learning</p>
+                <p data-i18n="projects.flower">ระบบจำแนกชนิดของดอกไม้ด้วย Machine Learning</p>
                 <p class="project-tech">Python / SVM + RBF Kernel / GridSearchCV</p>
-                <a class="project-link" href="https://flower-svm-app-q59vzgzes8pwhvgljbzd7b.streamlit.app/" target="_blank" rel="noopener noreferrer">View project <i data-lucide="arrow-up-right"></i></a>
+                <a class="project-link" href="https://flower-svm-app-q59vzgzes8pwhvgljbzd7b.streamlit.app/" target="_blank" rel="noopener noreferrer"><span data-i18n="projects.view">ดูโปรเจกต์</span> <i data-lucide="arrow-up-right"></i></a>
             </article>
             <article class="project-item">
                 <img src="Gmail.png" alt="Spam Detection">
                 <div class="project-meta"><span>Project 03</span><span>Machine Learning</span></div>
                 <h3>Spam Detection</h3>
-                <p>ระบบจำแนกข้อความสแปมด้วยเทคนิค Decision Tree</p>
+                <p data-i18n="projects.spam">ระบบจำแนกข้อความสแปมด้วยเทคนิค Decision Tree</p>
                 <p class="project-tech">Python / Decision Tree</p>
-                <a class="project-link" href="https://spamdetectiontree-4zxjtitmpx7hpelzkuymgo.streamlit.app/" target="_blank" rel="noopener noreferrer">View project <i data-lucide="arrow-up-right"></i></a>
+                <a class="project-link" href="https://spamdetectiontree-4zxjtitmpx7hpelzkuymgo.streamlit.app/" target="_blank" rel="noopener noreferrer"><span data-i18n="projects.view">ดูโปรเจกต์</span> <i data-lucide="arrow-up-right"></i></a>
             </article>
             <article class="project-item">
                 <img src="Car.jpeg" alt="Car Evaluation">
                 <div class="project-meta"><span>Project 04</span><span>Machine Learning</span></div>
                 <h3>Car Evaluation</h3>
-                <p>ระบบประเมินคุณภาพของรถยนต์ด้วยเทคนิค Naive Bayes</p>
+                <p data-i18n="projects.car">ระบบประเมินคุณภาพของรถยนต์ด้วยเทคนิค Naive Bayes</p>
                 <p class="project-tech">Python / Naive Bayes</p>
-                <a class="project-link" href="https://carevaluation-bcq54pk2abucu2swtskwsf.streamlit.app/" target="_blank" rel="noopener noreferrer">View project <i data-lucide="arrow-up-right"></i></a>
+                <a class="project-link" href="https://carevaluation-bcq54pk2abucu2swtskwsf.streamlit.app/" target="_blank" rel="noopener noreferrer"><span data-i18n="projects.view">ดูโปรเจกต์</span> <i data-lucide="arrow-up-right"></i></a>
             </article>
             <article class="project-item">
                 <img src="Penguin2.jpeg" alt="Penguin Classification">
                 <div class="project-meta"><span>Project 05</span><span>Machine Learning</span></div>
                 <h3>Penguin Classification</h3>
-                <p>ระบบจำแนกชนิดของเพนกวินด้วยเทคนิค K-Nearest Neighbors</p>
+                <p data-i18n="projects.penguin">ระบบจำแนกชนิดของเพนกวินด้วยเทคนิค K-Nearest Neighbors</p>
                 <p class="project-tech">Python / K-Nearest Neighbors</p>
-                <a class="project-link" href="https://penguinsknn-jkqscuyxgrggmhgmzzw66c.streamlit.app/" target="_blank" rel="noopener noreferrer">View project <i data-lucide="arrow-up-right"></i></a>
+                <a class="project-link" href="https://penguinsknn-jkqscuyxgrggmhgmzzw66c.streamlit.app/" target="_blank" rel="noopener noreferrer"><span data-i18n="projects.view">ดูโปรเจกต์</span> <i data-lucide="arrow-up-right"></i></a>
             </article>
             <article class="project-item">
                 <img src="Water2.jpeg" alt="Water Quality Assessment">
                 <div class="project-meta"><span>Project 06</span><span>Machine Learning</span></div>
                 <h3>Water Quality Assessment</h3>
-                <p>ระบบประเมินคุณภาพน้ำและเปรียบเทียบประสิทธิภาพของหลายโมเดล</p>
+                <p data-i18n="projects.water">ระบบประเมินคุณภาพน้ำและเปรียบเทียบประสิทธิภาพของหลายโมเดล</p>
                 <p class="project-tech">Python / Decision Tree / Naive Bayes / KNN / ANN</p>
-                <a class="project-link" href="https://water-potability-ckanvbw4jqgswtil7treeg.streamlit.app/" target="_blank" rel="noopener noreferrer">View project <i data-lucide="arrow-up-right"></i></a>
+                <a class="project-link" href="https://water-potability-ckanvbw4jqgswtil7treeg.streamlit.app/" target="_blank" rel="noopener noreferrer"><span data-i18n="projects.view">ดูโปรเจกต์</span> <i data-lucide="arrow-up-right"></i></a>
             </article>
         </div>
     </section>
@@ -1001,37 +1041,37 @@
     <!-- Education -->
     <section id="education">
         <div class="section-heading">
-            <span class="section-number">04 / BACKGROUND</span>
-            <h2 class="section-title">Education.</h2>
+            <span class="section-number" data-i18n="education.section">04 / การศึกษา</span>
+            <h2 class="section-title" data-i18n="education.heading">การศึกษา</h2>
         </div>
         <div class="education-list">
             <div class="education-item">
-                <span class="education-level">ปัจจุบัน</span>
+                <span class="education-level" data-i18n="education.current">ปัจจุบัน</span>
                 <div>
-                    <h3>ระดับปริญญาตรี</h3>
-                    <p>คณะวิทยาศาสตร์ · สาขาวิทยาการคอมพิวเตอร์ · กลุ่มวิชา Data Science</p>
-                    <p>มหาวิทยาลัยราชภัฏอุดรธานี</p>
+                    <h3 data-i18n="education.bachelor">ระดับปริญญาตรี</h3>
+                    <p data-i18n="education.degree">คณะวิทยาศาสตร์ · สาขาวิทยาการคอมพิวเตอร์ · กลุ่มวิชา Data Science</p>
+                    <p data-i18n="education.university">มหาวิทยาลัยราชภัฏอุดรธานี</p>
                 </div>
             </div>
             <div class="education-item">
-                <span class="education-level">มัธยมศึกษาตอนปลาย</span>
+                <span class="education-level" data-i18n="education.highSchool">มัธยมศึกษาตอนปลาย</span>
                 <div>
-                    <h3>โรงเรียนประจักษ์ศิลปาคาร</h3>
-                    <p>ระดับชั้นมัธยมศึกษาตอนปลาย</p>
+                    <h3 data-i18n="education.school">โรงเรียนประจักษ์ศิลปาคาร</h3>
+                    <p data-i18n="education.highSchoolLevel">ระดับชั้นมัธยมศึกษาตอนปลาย</p>
                 </div>
             </div>
             <div class="education-item">
-                <span class="education-level">มัธยมศึกษาตอนต้น</span>
+                <span class="education-level" data-i18n="education.middleSchool">มัธยมศึกษาตอนต้น</span>
                 <div>
-                    <h3>โรงเรียนประจักษ์ศิลปาคาร</h3>
-                    <p>ระดับชั้นมัธยมศึกษาตอนต้น</p>
+                    <h3 data-i18n="education.school">โรงเรียนประจักษ์ศิลปาคาร</h3>
+                    <p data-i18n="education.middleSchoolLevel">ระดับชั้นมัธยมศึกษาตอนต้น</p>
                 </div>
             </div>
             <div class="education-item">
-                <span class="education-level">อนุบาล – ประถมศึกษา</span>
+                <span class="education-level" data-i18n="education.primary">อนุบาล – ประถมศึกษา</span>
                 <div>
-                    <h3>โรงเรียนบ้านหนองบัวเงินหนองบัวทอง</h3>
-                    <p>ระดับชั้นอนุบาลและประถมศึกษา</p>
+                    <h3 data-i18n="education.primarySchool">โรงเรียนบ้านหนองบัวเงินหนองบัวทอง</h3>
+                    <p data-i18n="education.primaryLevel">ระดับชั้นอนุบาลและประถมศึกษา</p>
                 </div>
             </div>
         </div>
@@ -1041,65 +1081,65 @@
     <!-- Activities -->
     <section id="activities">
         <div class="section-heading">
-            <span class="section-number">05 / BEYOND CLASSROOM</span>
-            <h2 class="section-title">Activities & Experiences.</h2>
+            <span class="section-number" data-i18n="activities.section">05 / กิจกรรมและประสบการณ์</span>
+            <h2 class="section-title" data-i18n="activities.heading">กิจกรรมและประสบการณ์</h2>
         </div>
-        <p class="section-intro">กิจกรรมและประสบการณ์ที่ได้เรียนรู้ รวมถึงโอกาสในการทำงานร่วมกับผู้อื่นระหว่างการศึกษา</p>
+        <p class="section-intro" data-i18n="activities.intro">กิจกรรมและประสบการณ์ที่ได้เรียนรู้ รวมถึงโอกาสในการทำงานร่วมกับผู้อื่นระหว่างการศึกษา</p>
         <div class="activity-list">
             <article class="activity-item">
-                <img src="certificate2.png" alt="เกียรติบัตร">
+                <img src="certificate2.png" alt="เกียรติบัตร" data-i18n-alt="alt.certificate">
                 <div>
-                    <h3>เกียรติบัตร</h3>
-                    <div class="activity-date">พ.ศ. 2568</div>
-                    <p>สอบผ่านภาษาอังกฤษในระดับ B1</p>
+                    <h3 data-i18n="activities.certificate">เกียรติบัตร</h3>
+                    <div class="activity-date" data-i18n="activities.year2025">พ.ศ. 2568</div>
+                    <p data-i18n="activities.english">สอบผ่านภาษาอังกฤษในระดับ B1</p>
                 </div>
             </article>
             <article class="activity-item">
-                <img src="certificate1.jpg" alt="เกียรติบัตร">
+                <img src="certificate1.jpg" alt="เกียรติบัตร" data-i18n-alt="alt.certificate">
                 <div>
-                    <h3>เกียรติบัตร</h3>
-                    <div class="activity-date">พ.ศ. 2568</div>
-                    <p>ได้รับรางวัลรองชนะเลิศอันดับ 2 การพัฒนาโปรแกรม AI-Machine Learning โดยใช้โมเดล Deep Learning เพื่อตรวจจับและแยกประเภท Hand Pose Classifier ด้วยโปรแกรม Pictoblox AI หัวข้อ "มือวิเศษ"</p>
+                    <h3 data-i18n="activities.certificate">เกียรติบัตร</h3>
+                    <div class="activity-date" data-i18n="activities.year2025">พ.ศ. 2568</div>
+                    <p data-i18n="activities.award">ได้รับรางวัลรองชนะเลิศอันดับ 2 การพัฒนาโปรแกรม AI-Machine Learning โดยใช้โมเดล Deep Learning เพื่อตรวจจับและแยกประเภท Hand Pose Classifier ด้วยโปรแกรม Pictoblox AI หัวข้อ "มือวิเศษ"</p>
                 </div>
             </article>
             <article class="activity-item">
-                <img src="WangDaeng.jpg" alt="วังแดงเกมส์ ครั้งที่ 34">
+                <img src="WangDaeng.jpg" alt="วังแดงเกมส์ ครั้งที่ 34" data-i18n-alt="alt.sports">
                 <div>
-                    <h3>วังแดงเกมส์ ครั้งที่ 34</h3>
-                    <div class="activity-date">พ.ศ. 2567</div>
-                    <p>เข้าร่วมการแข่งขันกีฬาภายในมหาวิทยาลัย ร่วมเดินขบวนและเป็นผู้แทนสาขาวิทยาการคอมพิวเตอร์ในการถือป้ายสาขาวิชา</p>
+                    <h3 data-i18n="activities.sportsTitle">วังแดงเกมส์ ครั้งที่ 34</h3>
+                    <div class="activity-date" data-i18n="activities.year2024">พ.ศ. 2567</div>
+                    <p data-i18n="activities.sports">เข้าร่วมการแข่งขันกีฬาภายในมหาวิทยาลัย ร่วมเดินขบวนและเป็นผู้แทนสาขาวิทยาการคอมพิวเตอร์ในการถือป้ายสาขาวิชา</p>
                 </div>
             </article>
             <article class="activity-item">
-                <img src="mentor2.jpg" alt="วันวิทยาศาสตร์">
+                <img src="mentor2.jpg" alt="วันวิทยาศาสตร์" data-i18n-alt="alt.science">
                 <div>
-                    <h3>วันวิทยาศาสตร์</h3>
-                    <div class="activity-date">พ.ศ. 2567</div>
-                    <p>เป็นผู้ช่วยสอนและดูแลนักเรียนที่เข้าร่วมกิจกรรมวันวิทยาศาสตร์</p>
+                    <h3 data-i18n="activities.scienceTitle">วันวิทยาศาสตร์</h3>
+                    <div class="activity-date" data-i18n="activities.year2024">พ.ศ. 2567</div>
+                    <p data-i18n="activities.science">เป็นผู้ช่วยสอนและดูแลนักเรียนที่เข้าร่วมกิจกรรมวันวิทยาศาสตร์</p>
                 </div>
             </article>
             <article class="activity-item">
-                <img src="speaker.jpeg" alt="พิธีกรวันไหว้ครู">
+                <img src="speaker.jpeg" alt="พิธีกรวันไหว้ครู" data-i18n-alt="alt.host">
                 <div>
-                    <h3>พิธีกรวันไหว้ครู</h3>
-                    <div class="activity-date">พ.ศ. 2568</div>
-                    <p>ทำหน้าที่เป็นพิธีกรในงานวันไหว้ครูของสาขาวิทยาการคอมพิวเตอร์</p>
+                    <h3 data-i18n="activities.hostTitle">พิธีกรวันไหว้ครู</h3>
+                    <div class="activity-date" data-i18n="activities.year2025">พ.ศ. 2568</div>
+                    <p data-i18n="activities.host">ทำหน้าที่เป็นพิธีกรในงานวันไหว้ครูของสาขาวิทยาการคอมพิวเตอร์</p>
                 </div>
             </article>
             <article class="activity-item">
-                <img src="design1.jpeg" alt="ออกแบบซุ้มงานรับปริญญา">
+                <img src="design1.jpeg" alt="ออกแบบซุ้มงานรับปริญญา" data-i18n-alt="alt.graduation">
                 <div>
-                    <h3>ออกแบบซุ้มงานรับปริญญา</h3>
-                    <div class="activity-date">พ.ศ. 2569</div>
-                    <p>ออกแบบซุ้มงานรับปริญญาของสาขาวิทยาการคอมพิวเตอร์ และทำหน้าที่ Head Designer</p>
+                    <h3 data-i18n="activities.graduationTitle">ออกแบบซุ้มงานรับปริญญา</h3>
+                    <div class="activity-date" data-i18n="activities.year2026">พ.ศ. 2569</div>
+                    <p data-i18n="activities.graduation">ออกแบบซุ้มงานรับปริญญาของสาขาวิทยาการคอมพิวเตอร์ และทำหน้าที่ Head Designer</p>
                 </div>
             </article>
             <article class="activity-item">
-                <img src="design2.JPG" alt="ออกแบบซุ้มงานบายเนียร์รุ่นพี่">
+                <img src="design2.JPG" alt="ออกแบบซุ้มงานบายเนียร์รุ่นพี่" data-i18n-alt="alt.banquet">
                 <div>
-                    <h3>ออกแบบซุ้มงานบายเนียร์รุ่นพี่</h3>
-                    <div class="activity-date">พ.ศ. 2569</div>
-                    <p>ออกแบบซุ้มงานบายเนียร์ของสาขาวิทยาการคอมพิวเตอร์ และทำหน้าที่ Head Designer</p>
+                    <h3 data-i18n="activities.banquetTitle">ออกแบบซุ้มงานบายเนียร์รุ่นพี่</h3>
+                    <div class="activity-date" data-i18n="activities.year2026">พ.ศ. 2569</div>
+                    <p data-i18n="activities.banquet">ออกแบบซุ้มงานบายเนียร์ของสาขาวิทยาการคอมพิวเตอร์ และทำหน้าที่ Head Designer</p>
                 </div>
             </article>
         </div>
@@ -1109,11 +1149,11 @@
     <!-- Contact -->
     <section id="contact">
         <div class="section-heading">
-            <span class="section-number">06 / GET IN TOUCH</span>
-            <h2 class="section-title">Contact.</h2>
+            <span class="section-number" data-i18n="contact.section">06 / ติดต่อ</span>
+            <h2 class="section-title" data-i18n="contact.heading">ติดต่อ</h2>
         </div>
         <div class="contact-layout">
-            <p class="contact-statement">มีโปรเจกต์หรือไอเดียที่อยากพูดคุยกันไหม?<br><span>Let's connect.</span></p>
+            <p class="contact-statement" data-i18n-html="contact.statement">มีโปรเจกต์หรือไอเดียที่อยากพูดคุยกันไหม?<br><span>มาพูดคุยกันครับ</span></p>
             <div>
                 <div class="contact-details">
                     <a class="contact-row" href="mailto:snewatchira@gmail.com">
@@ -1139,7 +1179,7 @@
                     
                     <button class="contact-row" type="button" id="line-open-contact">
                         <span>LINE</span>
-                        <span>Scan QR↗</span>
+                        <span data-i18n="contact.scanQr">สแกน QR↗</span>
                     </button>
                     <a
                         class="contact-row"
@@ -1151,15 +1191,15 @@
                     </a>
                     
                     <a class="contact-row" href="Resume_Watchira.pdf" download>
-                        <span>Resume</span>
-                        <span>Download PDF ↓</span>
+                        <span data-i18n="contact.resume">ประวัติย่อ</span>
+                        <span data-i18n="contact.download">ดาวน์โหลด PDF ↓</span>
                     </a>
                     <a class="contact-row" href="tel:0633292447">
                         <span>Phone</span>
                         <span>063-329-2447</span>
                     </a>
                 </div>
-                <p class="contact-location">Based in Udon Thani, Thailand</p>
+                <p class="contact-location" data-i18n="contact.location">อยู่ที่จังหวัดอุดรธานี ประเทศไทย</p>
             </div>
         </div>
     </section>
@@ -1167,38 +1207,283 @@
         <span>© 2026 Watchira Fongkam</span>
         <span>Portfolio · Computer Science / Data Science</span>
     </footer>
-    <button class="back-top" id="back-top" type="button" aria-label="Back to top">
+    <button class="back-top" id="back-top" type="button" aria-label="กลับไปด้านบน" data-i18n-aria-label="backTop.aria">
         <i data-lucide="arrow-up"></i>
     </button>
     <div class="dialog-backdrop" id="line-dialog" role="dialog" aria-modal="true" aria-labelledby="line-dialog-title">
         <div class="dialog-panel">
-            <button class="dialog-close" id="line-close" type="button" aria-label="Close">×</button>
-            <h2 id="line-dialog-title">Add Friend on LINE</h2>
-            <p>สแกน QR Code เพื่อเพิ่มเพื่อนใน LINE</p>
+            <button class="dialog-close" id="line-close" type="button" aria-label="ปิด" data-i18n-aria-label="dialog.close">×</button>
+            <h2 id="line-dialog-title" data-i18n="line.title">เพิ่มเพื่อนทาง LINE</h2>
+            <p data-i18n="line.prompt">สแกน QR Code เพื่อเพิ่มเพื่อนใน LINE</p>
             <img
                 class="line-qr"
                 id="line-qr-image"
                 src="Line_QR.png"
                 alt="LINE QR Code"
                 onerror="this.style.display='none';document.getElementById('qr-missing').style.display='block'">
-            <div class="qr-missing" id="qr-missing">
+            <div class="qr-missing" id="qr-missing" data-i18n-html="line.qrMissing">
                 กรุณาเพิ่มรูป QR Code โดยวางไฟล์ <strong>Line_QR.png</strong> ไว้ในโฟลเดอร์เดียวกับ index.html
             </div>
-            <p>เพิ่มเพื่อนใน LINE ด้วย QR Code นี้</p>
+            <p data-i18n="line.footer">เพิ่มเพื่อนใน LINE ด้วย QR Code นี้</p>
         </div>
     </div>
 
     <script>
         if (window.lucide) lucide.createIcons();
 
+        const translations = {
+            th: {
+                'page.title': 'Watchira | Portfolio',
+                'language.label': 'เลือกภาษา',
+                'theme.aria': 'สลับธีมสี',
+                'theme.dark': 'โหมดมืด',
+                'theme.light': 'โหมดสว่าง',
+                'backTop.aria': 'กลับไปด้านบน',
+                'dialog.close': 'ปิด',
+                'alt.profile': 'รูปโปรไฟล์',
+                'alt.certificate': 'เกียรติบัตร',
+                'alt.sports': 'วังแดงเกมส์ ครั้งที่ 34',
+                'alt.science': 'วันวิทยาศาสตร์',
+                'alt.host': 'พิธีกรวันไหว้ครู',
+                'alt.graduation': 'ออกแบบซุ้มงานรับปริญญา',
+                'alt.banquet': 'ออกแบบซุ้มงานบายเนียร์รุ่นพี่',
+                'nav.home': 'หน้าแรก',
+                'nav.about': 'เกี่ยวกับฉัน',
+                'nav.skills': 'ทักษะ',
+                'nav.projects': 'ผลงาน',
+                'nav.education': 'การศึกษา',
+                'nav.activities': 'กิจกรรม',
+                'nav.contact': 'ติดต่อ',
+                'home.name': 'นาย วัชชิระ ฟองคำ',
+                'home.role': 'นักศึกษาสาขาวิทยาการคอมพิวเตอร์',
+                'home.intro': 'นักศึกษาสาขาวิทยาการคอมพิวเตอร์ ที่สนใจด้าน Data Science, Machine Learning และการพัฒนาเว็บไซต์ พร้อมเรียนรู้และพัฒนาทักษะใหม่ ๆ อยู่เสมอ',
+                'about.section': '01 / ประวัติ',
+                'about.heading': 'เกี่ยวกับฉัน',
+                'about.lead': 'สวัสดีครับ ผม <span>วัชชิระ ฟองคำ</span><br>นักศึกษาวิทยาการคอมพิวเตอร์ที่สนใจด้าน Data Science',
+                'about.paragraph1': 'ผมเป็นนักศึกษาสาขาวิทยาการคอมพิวเตอร์ ที่สนใจการนำข้อมูลและเทคโนโลยีมาประยุกต์ใช้เพื่อทำความเข้าใจและแก้ไขปัญหา โดยให้ความสนใจเป็นพิเศษกับ Data Science, Machine Learning และการพัฒนาเว็บไซต์',
+                'about.paragraph2': 'ปัจจุบันกำลังเรียนรู้ผ่านการทำโปรเจกต์ ตั้งแต่การเตรียมข้อมูล ทดลองใช้โมเดล ไปจนถึงการพัฒนาเว็บแอปพลิเคชันเพื่อให้ผู้ใช้ทดลองใช้งานได้จริง',
+                'about.facultyLabel': 'คณะ',
+                'about.faculty': 'วิทยาศาสตร์',
+                'about.majorLabel': 'สาขา',
+                'about.major': 'วิทยาการคอมพิวเตอร์',
+                'about.focusLabel': 'ความสนใจ',
+                'about.yearLabel': 'ชั้นปี',
+                'about.year': 'ปีที่ 3',
+                'about.universityLabel': 'มหาวิทยาลัย',
+                'about.university': 'มหาวิทยาลัยราชภัฏอุดรธานี',
+                'skills.section': '02 / ความสามารถ',
+                'skills.heading': 'เครื่องมือและทักษะ',
+                'skills.intro': 'เทคโนโลยีและเครื่องมือที่ได้เรียนรู้และนำมาใช้ในการทำโปรเจกต์ระหว่างการศึกษา',
+                'skills.technical': 'ทักษะด้านเทคนิค',
+                'skills.programming': 'การเขียนโปรแกรม',
+                'skills.analysis': 'การวิเคราะห์ข้อมูล',
+                'skills.web': 'การพัฒนาเว็บไซต์',
+                'skills.database': 'ฐานข้อมูล',
+                'skills.tools': 'เครื่องมือพัฒนา',
+                'skills.working': 'ทักษะการทำงาน',
+                'skills.communication': 'การสื่อสาร',
+                'skills.teamwork': 'การทำงานเป็นทีม',
+                'skills.collaboration': 'การทำงานร่วมกับผู้อื่น',
+                'projects.section': '03 / ผลงาน',
+                'projects.heading': 'โปรเจกต์',
+                'projects.intro': 'ตัวอย่างโปรเจกต์ด้าน Machine Learning และการพัฒนาเว็บแอปพลิเคชันที่ได้ลงมือทำ',
+                'projects.loan': 'ระบบจำแนกและทำนายผลการอนุมัติสินเชื่อด้วย Machine Learning',
+                'projects.flower': 'ระบบจำแนกชนิดของดอกไม้ด้วย Machine Learning',
+                'projects.spam': 'ระบบจำแนกข้อความสแปมด้วยเทคนิค Decision Tree',
+                'projects.car': 'ระบบประเมินคุณภาพของรถยนต์ด้วยเทคนิค Naive Bayes',
+                'projects.penguin': 'ระบบจำแนกชนิดของเพนกวินด้วยเทคนิค K-Nearest Neighbors',
+                'projects.water': 'ระบบประเมินคุณภาพน้ำและเปรียบเทียบประสิทธิภาพของหลายโมเดล',
+                'projects.view': 'ดูโปรเจกต์',
+                'education.section': '04 / การศึกษา',
+                'education.heading': 'การศึกษา',
+                'education.current': 'ปัจจุบัน',
+                'education.bachelor': 'ระดับปริญญาตรี',
+                'education.degree': 'คณะวิทยาศาสตร์ · สาขาวิทยาการคอมพิวเตอร์ · กลุ่มวิชา Data Science',
+                'education.university': 'มหาวิทยาลัยราชภัฏอุดรธานี',
+                'education.highSchool': 'มัธยมศึกษาตอนปลาย',
+                'education.school': 'โรงเรียนประจักษ์ศิลปาคาร',
+                'education.highSchoolLevel': 'ระดับชั้นมัธยมศึกษาตอนปลาย',
+                'education.middleSchool': 'มัธยมศึกษาตอนต้น',
+                'education.middleSchoolLevel': 'ระดับชั้นมัธยมศึกษาตอนต้น',
+                'education.primary': 'อนุบาล – ประถมศึกษา',
+                'education.primarySchool': 'โรงเรียนบ้านหนองบัวเงินหนองบัวทอง',
+                'education.primaryLevel': 'ระดับชั้นอนุบาลและประถมศึกษา',
+                'activities.section': '05 / กิจกรรมและประสบการณ์',
+                'activities.heading': 'กิจกรรมและประสบการณ์',
+                'activities.intro': 'กิจกรรมและประสบการณ์ที่ได้เรียนรู้ รวมถึงโอกาสในการทำงานร่วมกับผู้อื่นระหว่างการศึกษา',
+                'activities.certificate': 'เกียรติบัตร',
+                'activities.year2025': 'พ.ศ. 2568',
+                'activities.english': 'สอบผ่านภาษาอังกฤษในระดับ B1',
+                'activities.award': 'ได้รับรางวัลรองชนะเลิศอันดับ 2 จากการแข่งขันพัฒนาโปรแกรม AI และ Machine Learning โดยใช้โมเดล Deep Learning ตรวจจับและจำแนกท่าทางมือด้วย Pictoblox AI ในหัวข้อ "มือวิเศษ"',
+                'activities.sportsTitle': 'วังแดงเกมส์ ครั้งที่ 34',
+                'activities.year2024': 'พ.ศ. 2567',
+                'activities.sports': 'เข้าร่วมการแข่งขันกีฬาภายในมหาวิทยาลัย ร่วมเดินขบวน และเป็นผู้แทนสาขาวิทยาการคอมพิวเตอร์ในการถือป้ายสาขาวิชา',
+                'activities.scienceTitle': 'วันวิทยาศาสตร์',
+                'activities.science': 'เป็นผู้ช่วยสอนและดูแลนักเรียนที่เข้าร่วมกิจกรรมวันวิทยาศาสตร์',
+                'activities.hostTitle': 'พิธีกรวันไหว้ครู',
+                'activities.host': 'ทำหน้าที่เป็นพิธีกรในงานวันไหว้ครูของสาขาวิทยาการคอมพิวเตอร์',
+                'activities.year2026': 'พ.ศ. 2569',
+                'activities.graduationTitle': 'ออกแบบซุ้มงานรับปริญญา',
+                'activities.graduation': 'ออกแบบซุ้มงานรับปริญญาของสาขาวิทยาการคอมพิวเตอร์ และทำหน้าที่ Head Designer',
+                'activities.banquetTitle': 'ออกแบบซุ้มงานบายเนียร์รุ่นพี่',
+                'activities.banquet': 'ออกแบบซุ้มงานบายเนียร์ของสาขาวิทยาการคอมพิวเตอร์ และทำหน้าที่ Head Designer',
+                'contact.section': '06 / ติดต่อ',
+                'contact.heading': 'ติดต่อ',
+                'contact.statement': 'มีโปรเจกต์หรือไอเดียที่อยากพูดคุยกันไหม?<br><span>มาพูดคุยกันครับ</span>',
+                'contact.scanQr': 'สแกน QR↗',
+                'contact.resume': 'ประวัติย่อ',
+                'contact.download': 'ดาวน์โหลด PDF ↓',
+                'contact.location': 'อยู่ที่จังหวัดอุดรธานี ประเทศไทย',
+                'line.title': 'เพิ่มเพื่อนทาง LINE',
+                'line.prompt': 'สแกน QR Code เพื่อเพิ่มเพื่อนใน LINE',
+                'line.qrMissing': 'กรุณาเพิ่มรูป QR Code โดยวางไฟล์ <strong>Line_QR.png</strong> ไว้ในโฟลเดอร์เดียวกับ index.html',
+                'line.footer': 'เพิ่มเพื่อนใน LINE ด้วย QR Code นี้'
+            },
+            en: {
+                'page.title': 'Watchira | Portfolio',
+                'language.label': 'Select language',
+                'theme.aria': 'Switch color theme',
+                'theme.dark': 'Dark mode',
+                'theme.light': 'Light mode',
+                'backTop.aria': 'Back to top',
+                'dialog.close': 'Close',
+                'alt.profile': 'Profile photo',
+                'alt.certificate': 'Certificate',
+                'alt.sports': 'Wang Daeng Games, 34th Edition',
+                'alt.science': 'Science Day',
+                'alt.host': "Teachers' Appreciation Ceremony MC",
+                'alt.graduation': 'Graduation ceremony booth design',
+                'alt.banquet': 'Senior farewell booth design',
+                'nav.home': 'Home',
+                'nav.about': 'About',
+                'nav.skills': 'Skills',
+                'nav.projects': 'Projects',
+                'nav.education': 'Education',
+                'nav.activities': 'Activities',
+                'nav.contact': 'Contact',
+                'home.name': 'Watchira Fongkam',
+                'home.role': 'Computer Science Student',
+                'home.intro': 'A Computer Science student interested in Data Science, Machine Learning, and web development. Always eager to learn and develop new skills.',
+                'about.section': '01 / PROFILE',
+                'about.heading': 'About Me.',
+                'about.lead': "Hello, I'm <span>Watchira Fongkam.</span><br>A Computer Science student interested in Data Science.",
+                'about.paragraph1': 'I am a Computer Science student interested in applying data and technology to understand and solve problems, with a particular focus on Data Science, Machine Learning, and web development.',
+                'about.paragraph2': 'I am currently learning through hands-on projects, from preparing data and experimenting with models to building web applications that people can use.',
+                'about.facultyLabel': 'Faculty',
+                'about.faculty': 'Science',
+                'about.majorLabel': 'Major',
+                'about.major': 'Computer Science',
+                'about.focusLabel': 'Focus',
+                'about.yearLabel': 'Year',
+                'about.year': '3rd year',
+                'about.universityLabel': 'University',
+                'about.university': 'Udon Thani Rajabhat University',
+                'skills.section': '02 / CAPABILITIES',
+                'skills.heading': 'Tools & Skills.',
+                'skills.intro': 'Technologies and tools I have learned and applied in projects during my studies.',
+                'skills.technical': 'Technical Skills',
+                'skills.programming': 'Programming',
+                'skills.analysis': 'Data Analysis',
+                'skills.web': 'Web Development',
+                'skills.database': 'Database',
+                'skills.tools': 'Development Tools',
+                'skills.working': 'Working Skills',
+                'skills.communication': 'Communication',
+                'skills.teamwork': 'Teamwork',
+                'skills.collaboration': 'Collaboration',
+                'projects.section': '03 / SELECTED WORK',
+                'projects.heading': 'Projects.',
+                'projects.intro': 'Selected Machine Learning and web application projects I have worked on.',
+                'projects.loan': 'A machine learning system for classifying and predicting loan approval outcomes.',
+                'projects.flower': 'A machine learning system for classifying flower species.',
+                'projects.spam': 'A spam message classifier using a Decision Tree.',
+                'projects.car': 'A car quality evaluation system using Naive Bayes.',
+                'projects.penguin': 'A penguin species classifier using K-Nearest Neighbors.',
+                'projects.water': 'A water quality assessment project comparing the performance of multiple models.',
+                'projects.view': 'View project',
+                'education.section': '04 / BACKGROUND',
+                'education.heading': 'Education.',
+                'education.current': 'Current',
+                'education.bachelor': "Bachelor's Degree",
+                'education.degree': 'Faculty of Science · Computer Science · Data Science track',
+                'education.university': 'Udon Thani Rajabhat University',
+                'education.highSchool': 'High School',
+                'education.school': 'Prajak Silpakarn School',
+                'education.highSchoolLevel': 'Upper secondary education',
+                'education.middleSchool': 'Middle School',
+                'education.middleSchoolLevel': 'Lower secondary education',
+                'education.primary': 'Kindergarten – Primary School',
+                'education.primarySchool': 'Ban Nong Bua Ngoen Nong Bua Thong School',
+                'education.primaryLevel': 'Kindergarten and primary education',
+                'activities.section': '05 / BEYOND CLASSROOM',
+                'activities.heading': 'Activities & Experiences.',
+                'activities.intro': 'Activities and experiences that helped me learn and collaborate with others during my studies.',
+                'activities.certificate': 'Certificate',
+                'activities.year2025': '2025',
+                'activities.english': 'Passed the English proficiency test at B1 level.',
+                'activities.award': 'Received 2nd runner-up in an AI and Machine Learning development competition. Built a Deep Learning model to detect and classify hand poses with Pictoblox AI for the "Magic Hands" project.',
+                'activities.sportsTitle': 'Wang Daeng Games, 34th Edition',
+                'activities.year2024': '2024',
+                'activities.sports': 'Joined the university sports competition, marched in the parade, and represented the Computer Science program by carrying its sign.',
+                'activities.scienceTitle': 'Science Day',
+                'activities.science': 'Assisted with teaching and supporting students participating in Science Day activities.',
+                'activities.hostTitle': "Teachers' Appreciation Ceremony MC",
+                'activities.host': "Hosted the Computer Science program's Teachers' Appreciation Day ceremony.",
+                'activities.year2026': '2026',
+                'activities.graduationTitle': 'Graduation Ceremony Booth Design',
+                'activities.graduation': 'Designed the Computer Science graduation booth and served as Head Designer.',
+                'activities.banquetTitle': 'Senior Farewell Booth Design',
+                'activities.banquet': 'Designed the Computer Science senior farewell booth and served as Head Designer.',
+                'contact.section': '06 / GET IN TOUCH',
+                'contact.heading': 'Contact.',
+                'contact.statement': "Have a project or idea you'd like to discuss?<br><span>Let's connect.</span>",
+                'contact.scanQr': 'Scan QR↗',
+                'contact.resume': 'Resume',
+                'contact.download': 'Download PDF ↓',
+                'contact.location': 'Based in Udon Thani, Thailand',
+                'line.title': 'Add Friend on LINE',
+                'line.prompt': 'Scan the QR code to add me on LINE.',
+                'line.qrMissing': 'Please add the QR code image by placing <strong>Line_QR.png</strong> in the same folder as index.html.',
+                'line.footer': 'Add me on LINE using this QR code.'
+            }
+        };
+
         const themeButton = document.getElementById('theme-toggle');
         const themeLabel = themeButton.querySelector('span');
+        let currentLanguage = 'th';
+
+        function applyLanguage(language) {
+            currentLanguage = language;
+            document.documentElement.lang = language;
+            document.title = translations[language]['page.title'];
+
+            document.querySelectorAll('[data-i18n]').forEach(element => {
+                element.textContent = translations[language][element.dataset.i18n];
+            });
+            document.querySelectorAll('[data-i18n-html]').forEach(element => {
+                element.innerHTML = translations[language][element.dataset.i18nHtml];
+            });
+            document.querySelectorAll('[data-i18n-aria-label]').forEach(element => {
+                element.setAttribute('aria-label', translations[language][element.dataset.i18nAriaLabel]);
+            });
+            document.querySelectorAll('[data-i18n-alt]').forEach(element => {
+                element.setAttribute('alt', translations[language][element.dataset.i18nAlt]);
+            });
+            document.querySelectorAll('[data-set-language]').forEach(button => {
+                button.setAttribute('aria-pressed', String(button.dataset.setLanguage === language));
+            });
+            themeLabel.textContent = translations[language][document.body.dataset.theme === 'light' ? 'theme.dark' : 'theme.light'];
+        }
 
         function applyTheme(theme) {
             document.body.dataset.theme = theme;
-            themeLabel.textContent = theme === 'light' ? 'Dark mode' : 'Light mode';
+            themeLabel.textContent = translations[currentLanguage][theme === 'light' ? 'theme.dark' : 'theme.light'];
         }
 
+        document.querySelectorAll('[data-set-language]').forEach(button => {
+            button.addEventListener('click', () => applyLanguage(button.dataset.setLanguage));
+        });
+        applyLanguage(currentLanguage);
         applyTheme('light');
         themeButton.addEventListener('click', () =>
             applyTheme(document.body.dataset.theme === 'light' ? 'dark' : 'light')
