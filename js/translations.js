@@ -101,7 +101,7 @@ window.translations = {
                 'contact.heading': 'ติดต่อ',
                 'contact.statement': 'มีโปรเจกต์หรือไอเดียที่อยากพูดคุยกันไหม?<br><span>มาพูดคุยกันครับ</span>',
                 'contact.scanQr': 'สแกน QR↗',
-                'contact.resume': 'ประวัติย่อ',
+                'contact.resume': 'เรซูเม่',
                 'contact.download': 'ดาวน์โหลด PDF ↓',
                 'contact.location': 'อยู่ที่จังหวัดอุดรธานี ประเทศไทย',
                 'line.title': 'เพิ่มเพื่อนทาง LINE',
