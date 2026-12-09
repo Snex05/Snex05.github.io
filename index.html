@@ -51,6 +51,7 @@
     <!-- Home -->
     <section id="home">
         <div class="home-text">
+            <p class="home-kicker" data-i18n="home.kicker">COMPUTER SCIENCE · DATA SCIENCE</p>
             <h1 data-i18n="home.name">นาย วัชชิระ ฟองคำ</h1>
             <h2 data-i18n="home.role">นักศึกษาสาขาวิทยาการคอมพิวเตอร์</h2>
             <p data-i18n="home.intro">
@@ -59,9 +60,13 @@
                 Machine Learning และการพัฒนาเว็บไซต์
                 พร้อมเรียนรู้และพัฒนาทักษะใหม่ ๆ อยู่เสมอ
             </p>
+            <div class="home-actions">
+                <a class="btn" href="#projects"><span data-i18n="home.viewProjects">ดูผลงาน</span> <i data-lucide="arrow-down-right"></i></a>
+                <a class="btn-outline" href="Resume2_Watchira.pdf" download><span data-i18n="home.downloadResume">ดาวน์โหลดเรซูเม่</span> <i data-lucide="download"></i></a>
+            </div>
         </div>
         <div>
-            <img src="Snex01.jpg"
+            <img src="images/Snex01.jpg"
                  alt="รูปโปรไฟล์"
                  data-i18n-alt="alt.profile"
                  class="profile-img">
@@ -119,36 +124,42 @@
         </div>
         <p class="section-intro" data-i18n="skills.intro">เทคโนโลยีและเครื่องมือที่ได้เรียนรู้และนำมาใช้ในการทำโปรเจกต์ระหว่างการศึกษา</p>
         <div class="skills-wrap">
-            <div class="skill-group">
+            <div class="skill-group skill-group-technical">
                 <h3 data-i18n="skills.technical">ทักษะด้านเทคนิค</h3>
-                <ul class="skill-list">
-                    <li>
-                        <span>Python</span>
-                        <small data-i18n="skills.programming">การเขียนโปรแกรม</small>
-                    </li>
-                    <li>
-                        <span>Machine Learning</span>
-                        <small>KNN · SVM · Decision Tree</small>
-                    </li>
-                    <li>
-                        <span>Data Science</span>
+                <div class="skill-cards">
+                    <article class="skill-card">
+                        <span class="skill-icon skill-python" aria-hidden="true"><i data-lucide="code-2"></i></span>
+                        <h4>การเขียนโปรแกรม</h4>
+                        <small>Python · C++ · Java · JavaScript · SQL </small>
+                    </article>
+                    <article class="skill-card">
+                        <span class="skill-icon skill-machine-learning" aria-hidden="true"><i data-lucide="brain"></i></span>
+                        <h4>Machine Learning</h4>
+                        <small>KNN · SVM · Decision Tree · Naive Bayes · Random Forest · Gradient Boosting · XGBoost</small>
+                    </article>
+                    <article class="skill-card">
+                        <span class="skill-icon skill-data-science" aria-hidden="true"><i data-lucide="bar-chart-3"></i></span>
+                        <h4>Data Science</h4>
                         <small data-i18n="skills.analysis">การวิเคราะห์ข้อมูล</small>
-                    </li>
-                    <li>
-                        <span>HTML & CSS</span>
+                    </article>
+                    <article class="skill-card">
+                        <span class="skill-icon skill-web" aria-hidden="true"><i data-lucide="braces"></i></span>
+                        <h4>HTML &amp; CSS</h4>
                         <small data-i18n="skills.web">การพัฒนาเว็บไซต์</small>
-                    </li>
-                    <li>
-                        <span>SQL</span>
+                    </article>
+                    <article class="skill-card">
+                        <span class="skill-icon skill-database" aria-hidden="true"><i data-lucide="database"></i></span>
+                        <h4>SQL</h4>
                         <small data-i18n="skills.database">ฐานข้อมูล</small>
-                    </li>
-                    <li>
-                        <span>VS Code / Google Colab</span>
-                        <small data-i18n="skills.tools">เครื่องมือพัฒนา</small>
-                    </li>
-                </ul>
+                    </article>
+                    <article class="skill-card">
+                        <span class="skill-icon skill-tools" aria-hidden="true"><i data-lucide="laptop-2"></i></span>
+                        <h4>เครื่องมือพัฒนา</h4>
+                        <small>VS Code / Google Colab / Visual Studio / Jupyter Notebook</small>
+                    </article>
+                </div>
             </div>
-            <div class="skill-group">
+            <div class="skill-group skill-group-working">
                 <h3 data-i18n="skills.working">ทักษะการทำงาน</h3>
                 <ul class="skill-list">
                     <li>
@@ -177,7 +188,7 @@
         <p class="section-intro" data-i18n="projects.intro">ตัวอย่างโปรเจกต์ด้าน Machine Learning และการพัฒนาเว็บแอปพลิเคชันที่ได้ลงมือทำ</p>
         <div class="project-list">
             <article class="project-item">
-                <img src="Bank2.jpeg" alt="Loan Approval Prediction">
+                <img src="images/Bank2.jpeg" alt="Loan Approval Prediction">
                 <div class="project-meta"><span>Project 01</span><span>Machine Learning</span></div>
                 <h3>Loan Approval Prediction</h3>
                 <p data-i18n="projects.loan">ระบบจำแนกและทำนายผลการอนุมัติสินเชื่อด้วย Machine Learning</p>
@@ -185,7 +196,7 @@
                 <a class="project-link" href="https://loanapprovalclassification-xcv4ptbukan368b3h5mmav.streamlit.app/" target="_blank" rel="noopener noreferrer"><span data-i18n="projects.view">ดูโปรเจกต์</span> <i data-lucide="arrow-up-right"></i></a>
             </article>
             <article class="project-item">
-                <img src="Flower2.jpeg" alt="Flower Species Classifier">
+                <img src="images/Flower2.jpeg" alt="Flower Species Classifier">
                 <div class="project-meta"><span>Project 02</span><span>Machine Learning</span></div>
                 <h3>Flower Species Classifier</h3>
                 <p data-i18n="projects.flower">ระบบจำแนกชนิดของดอกไม้ด้วย Machine Learning</p>
@@ -193,7 +204,7 @@
                 <a class="project-link" href="https://flower-svm-app-q59vzgzes8pwhvgljbzd7b.streamlit.app/" target="_blank" rel="noopener noreferrer"><span data-i18n="projects.view">ดูโปรเจกต์</span> <i data-lucide="arrow-up-right"></i></a>
             </article>
             <article class="project-item">
-                <img src="Gmail.png" alt="Spam Detection">
+                <img src="images/Gmail.png" alt="Spam Detection">
                 <div class="project-meta"><span>Project 03</span><span>Machine Learning</span></div>
                 <h3>Spam Detection</h3>
                 <p data-i18n="projects.spam">ระบบจำแนกข้อความสแปมด้วยเทคนิค Decision Tree</p>
@@ -201,7 +212,7 @@
                 <a class="project-link" href="https://spamdetectiontree-4zxjtitmpx7hpelzkuymgo.streamlit.app/" target="_blank" rel="noopener noreferrer"><span data-i18n="projects.view">ดูโปรเจกต์</span> <i data-lucide="arrow-up-right"></i></a>
             </article>
             <article class="project-item">
-                <img src="Car.jpeg" alt="Car Evaluation">
+                <img src="images/Car.jpeg" alt="Car Evaluation">
                 <div class="project-meta"><span>Project 04</span><span>Machine Learning</span></div>
                 <h3>Car Evaluation</h3>
                 <p data-i18n="projects.car">ระบบประเมินคุณภาพของรถยนต์ด้วยเทคนิค Naive Bayes</p>
@@ -209,7 +220,7 @@
                 <a class="project-link" href="https://carevaluation-bcq54pk2abucu2swtskwsf.streamlit.app/" target="_blank" rel="noopener noreferrer"><span data-i18n="projects.view">ดูโปรเจกต์</span> <i data-lucide="arrow-up-right"></i></a>
             </article>
             <article class="project-item">
-                <img src="Penguin2.jpeg" alt="Penguin Classification">
+                <img src="images/Penguin2.jpeg" alt="Penguin Classification">
                 <div class="project-meta"><span>Project 05</span><span>Machine Learning</span></div>
                 <h3>Penguin Classification</h3>
                 <p data-i18n="projects.penguin">ระบบจำแนกชนิดของเพนกวินด้วยเทคนิค K-Nearest Neighbors</p>
@@ -217,7 +228,7 @@
                 <a class="project-link" href="https://penguinsknn-jkqscuyxgrggmhgmzzw66c.streamlit.app/" target="_blank" rel="noopener noreferrer"><span data-i18n="projects.view">ดูโปรเจกต์</span> <i data-lucide="arrow-up-right"></i></a>
             </article>
             <article class="project-item">
-                <img src="Water2.jpeg" alt="Water Quality Assessment">
+                <img src="images/Water2.jpeg" alt="Water Quality Assessment">
                 <div class="project-meta"><span>Project 06</span><span>Machine Learning</span></div>
                 <h3>Water Quality Assessment</h3>
                 <p data-i18n="projects.water">ระบบประเมินคุณภาพน้ำและเปรียบเทียบประสิทธิภาพของหลายโมเดล</p>
@@ -276,7 +287,7 @@
         <p class="section-intro" data-i18n="activities.intro">กิจกรรมและประสบการณ์ที่ได้เรียนรู้ รวมถึงโอกาสในการทำงานร่วมกับผู้อื่นระหว่างการศึกษา</p>
         <div class="activity-list">
             <article class="activity-item">
-                <img src="certificate2.png" alt="เกียรติบัตร" data-i18n-alt="alt.certificate">
+                <img src="images/certificate2.png" alt="เกียรติบัตร" data-i18n-alt="alt.certificate">
                 <div>
                     <h3 data-i18n="activities.certificate">เกียรติบัตร</h3>
                     <div class="activity-date" data-i18n="activities.year2025">พ.ศ. 2568</div>
@@ -284,7 +295,7 @@
                 </div>
             </article>
             <article class="activity-item">
-                <img src="certificate1.jpg" alt="เกียรติบัตร" data-i18n-alt="alt.certificate">
+                <img src="images/certificate1.jpg" alt="เกียรติบัตร" data-i18n-alt="alt.certificate">
                 <div>
                     <h3 data-i18n="activities.certificate">เกียรติบัตร</h3>
                     <div class="activity-date" data-i18n="activities.year2025">พ.ศ. 2568</div>
@@ -292,7 +303,7 @@
                 </div>
             </article>
             <article class="activity-item">
-                <img src="WangDaeng.jpg" alt="วังแดงเกมส์ ครั้งที่ 34" data-i18n-alt="alt.sports">
+                <img src="images/WangDaeng.jpg" alt="วังแดงเกมส์ ครั้งที่ 34" data-i18n-alt="alt.sports">
                 <div>
                     <h3 data-i18n="activities.sportsTitle">วังแดงเกมส์ ครั้งที่ 34</h3>
                     <div class="activity-date" data-i18n="activities.year2024">พ.ศ. 2567</div>
@@ -300,7 +311,7 @@
                 </div>
             </article>
             <article class="activity-item">
-                <img src="mentor2.jpg" alt="วันวิทยาศาสตร์" data-i18n-alt="alt.science">
+                <img src="images/mentor2.jpg" alt="วันวิทยาศาสตร์" data-i18n-alt="alt.science">
                 <div>
                     <h3 data-i18n="activities.scienceTitle">วันวิทยาศาสตร์</h3>
                     <div class="activity-date" data-i18n="activities.year2024">พ.ศ. 2567</div>
@@ -308,7 +319,7 @@
                 </div>
             </article>
             <article class="activity-item">
-                <img src="speaker.jpeg" alt="พิธีกรวันไหว้ครู" data-i18n-alt="alt.host">
+                <img src="images/speaker.jpeg" alt="พิธีกรวันไหว้ครู" data-i18n-alt="alt.host">
                 <div>
                     <h3 data-i18n="activities.hostTitle">พิธีกรวันไหว้ครู</h3>
                     <div class="activity-date" data-i18n="activities.year2025">พ.ศ. 2568</div>
@@ -316,7 +327,7 @@
                 </div>
             </article>
             <article class="activity-item">
-                <img src="mentor3.jpeg" alt="เป็นพี่เลี้ยงประจำฐานรับน้องสาขาวิชาวิทยาการคอมพิวเตอร์" data-i18n-alt="alt.mentor">
+                <img src="images/mentor3.jpeg" alt="เป็นพี่เลี้ยงประจำฐานรับน้องสาขาวิชาวิทยาการคอมพิวเตอร์" data-i18n-alt="alt.mentor">
                 <div>
                     <h3 data-i18n="activities.mentorTitle">ปฐมนิเทศนักศึกษา 2568</h3>
                     <div class="activity-date" data-i18n="activities.year2025">พ.ศ. 2568</div>
@@ -324,7 +335,7 @@
                 </div>
             </article>
             <article class="activity-item">
-                <img src="design1.jpeg" alt="ออกแบบซุ้มงานรับปริญญา" data-i18n-alt="alt.graduation">
+                <img src="images/design1.jpeg" alt="ออกแบบซุ้มงานรับปริญญา" data-i18n-alt="alt.graduation">
                 <div>
                     <h3 data-i18n="activities.graduationTitle">ออกแบบซุ้มงานรับปริญญา</h3>
                     <div class="activity-date" data-i18n="activities.year2026">พ.ศ. 2569</div>
@@ -332,7 +343,7 @@
                 </div>
             </article>
             <article class="activity-item">
-                <img src="design2.JPG" alt="ออกแบบซุ้มงานบายเนียร์รุ่นพี่" data-i18n-alt="alt.banquet">
+                <img src="images/design2.JPG" alt="ออกแบบซุ้มงานบายเนียร์รุ่นพี่" data-i18n-alt="alt.banquet">
                 <div>
                     <h3 data-i18n="activities.banquetTitle">ออกแบบซุ้มงานบายเนียร์รุ่นพี่</h3>
                     <div class="activity-date" data-i18n="activities.year2026">พ.ศ. 2569</div>
@@ -352,48 +363,42 @@
         <div class="contact-layout">
             <p class="contact-statement" data-i18n-html="contact.statement">มีโปรเจกต์หรือไอเดียที่อยากพูดคุยกันไหม?<br><span>มาพูดคุยกันครับ</span></p>
             <div>
-                <div class="contact-details">
-                    <a class="contact-row" href="mailto:snewatchira@gmail.com">
-                        <span>Email</span>
-                        <span>snewatchira@gmail.com</span>
+                <div class="contact-details contact-socials">
+                    <a class="contact-icon" href="mailto:snewatchira@gmail.com" aria-label="Email" data-i18n-aria-label="contact.emailLabel">
+                        <i data-lucide="mail" aria-hidden="true"></i>
                     </a>
                     <a
-                        class="contact-row"
+                        class="contact-icon"
                         href="https://www.facebook.com/watchira.fongcham?locale=th_TH"
                         target="_blank"
-                        rel="noopener noreferrer">
-                        <span>Facebook</span>
-                        <span>Watchira Fongcham ↗</span>
+                        rel="noopener noreferrer"
+                        aria-label="Facebook"
+                        data-i18n-aria-label="contact.facebookLabel">
+                        <i data-lucide="facebook" aria-hidden="true"></i>
                     </a>
                     <a
-                        class="contact-row"
+                        class="contact-icon"
                         href="https://www.instagram.com/_snexx/"
                         target="_blank"
-                        rel="noopener noreferrer">
-                        <span>Instagram</span>
-                        <span>@_snexx ↗</span>
+                        rel="noopener noreferrer"
+                        aria-label="Instagram"
+                        data-i18n-aria-label="contact.instagramLabel">
+                        <i data-lucide="instagram" aria-hidden="true"></i>
                     </a>
-                    
-                    <button class="contact-row" type="button" id="line-open-contact">
-                        <span>LINE</span>
-                        <span data-i18n="contact.scanQr">สแกน QR↗</span>
+                    <button class="contact-icon" type="button" id="line-open-contact" aria-label="LINE QR Code" data-i18n-aria-label="contact.lineLabel">
+                        <i data-lucide="message-circle" aria-hidden="true"></i>
                     </button>
                     <a
-                        class="contact-row"
+                        class="contact-icon"
                         href="https://github.com/Snex05"
                         target="_blank"
-                        rel="noopener noreferrer">
-                        <span>GitHub</span>
-                        <span>Snex05 ↗</span>
+                        rel="noopener noreferrer"
+                        aria-label="GitHub"
+                        data-i18n-aria-label="contact.githubLabel">
+                        <i data-lucide="github" aria-hidden="true"></i>
                     </a>
-                    
-                    <a class="contact-row" href="Resume_Watchira.pdf" download>
-                        <span data-i18n="contact.resume">เรซูเม่</span>
-                        <span data-i18n="contact.download">ดาวน์โหลด PDF ↓</span>
-                    </a>
-                    <a class="contact-row" href="tel:0633292447">
-                        <span>Phone</span>
-                        <span>063-329-2447</span>
+                    <a class="contact-icon" href="Resume2_Watchira.pdf" download aria-label="Download resume" data-i18n-aria-label="contact.resumeLabel">
+                        <i data-lucide="file-text" aria-hidden="true"></i>
                     </a>
                 </div>
                 <p class="contact-location" data-i18n="contact.location">อยู่ที่จังหวัดอุดรธานี ประเทศไทย</p>
@@ -415,11 +420,10 @@
             <img
                 class="line-qr"
                 id="line-qr-image"
-                src="Line_QR.png"
-                alt="LINE QR Code"
-                onerror="this.style.display='none';document.getElementById('qr-missing').style.display='block'">
+                src="images/Line_QR.png"
+                alt="LINE QR Code">
             <div class="qr-missing" id="qr-missing" data-i18n-html="line.qrMissing">
-                กรุณาเพิ่มรูป QR Code โดยวางไฟล์ <strong>Line_QR.png</strong> ไว้ในโฟลเดอร์เดียวกับ index.html
+                กรุณาเพิ่มรูป QR Code โดยวางไฟล์ <strong>images/Line_QR.png</strong> ไว้ในโฟลเดอร์ images
             </div>
             <p data-i18n="line.footer">เพิ่มเพื่อนใน LINE ด้วย QR Code นี้</p>
         </div>
