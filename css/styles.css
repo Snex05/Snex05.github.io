@@ -478,6 +478,13 @@
             font-size: 14px;
             margin: 0 18px 9px;
         }
+        .project-item .project-dataset {
+            color: var(--blue);
+            font-size: 12px;
+        }
+        .project-item .project-goal strong {
+            color: #d7e5f2;
+        }
         .project-tech {
             color: #7f94aa!important;
             font-size: 12px!important;
@@ -591,10 +598,38 @@
             color: var(--blue);
             margin: 4px 0 8px;
         }
-        .activity-item p:last-child {
+        .activity-item p {
             font-size: 13px;
             color: var(--muted);
             line-height: 1.6;
+        }
+        .work-experience {
+            grid-column: 1 / -1;
+            grid-template-columns: 220px 1fr;
+        }
+        .work-experience img {
+            width: 220px;
+            height: 180px;
+        }
+        .work-experience .work-company {
+            color: var(--blue);
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        .work-skills-title {
+            margin: 14px 0 8px;
+            font-size: 14px;
+            color: #f1f5f9;
+        }
+        .work-skills {
+            display: grid;
+            grid-template-columns: repeat(2,minmax(0,1fr));
+            gap: 6px 18px;
+            margin: 0;
+            padding-left: 18px;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.5;
         }
         /* Contact */
         .contact-layout {
@@ -818,8 +853,11 @@
         body[data-theme="light"] .home-text h2 {
             color: #1766a6;
         }
-        body[data-theme="light"] .home-text p,body[data-theme="light"] .about-copy,body[data-theme="light"] .project-item p,body[data-theme="light"] .education-item p,body[data-theme="light"] .activity-item p:last-child {
+        body[data-theme="light"] .home-text p,body[data-theme="light"] .about-copy,body[data-theme="light"] .project-item p,body[data-theme="light"] .education-item p,body[data-theme="light"] .activity-item p {
             color: #52677d;
+        }
+        body[data-theme="light"] .work-skills-title {
+            color: #183451;
         }
         body[data-theme="light"] .fact-value,body[data-theme="light"] .skill-list li,body[data-theme="light"] .contact-row {
             color: #183451;
@@ -1004,6 +1042,16 @@
                 width: 112px;
                 height: 105px;
             }
+            .work-experience {
+                grid-template-columns: 112px 1fr;
+            }
+            .work-experience img {
+                width: 112px;
+                height: 105px;
+            }
+            .work-skills {
+                grid-template-columns: 1fr;
+            }
             .contact-statement {
                 font-size: 34px;
             }
@@ -1027,6 +1075,14 @@
                 grid-template-columns: 1fr;
             }
             .activity-item img {
+                width: 100%;
+                height: auto;
+                aspect-ratio: 16/9;
+            }
+            .work-experience {
+                grid-template-columns: 1fr;
+            }
+            .work-experience img {
                 width: 100%;
                 height: auto;
                 aspect-ratio: 16/9;
